@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cone-beam CT image guidance and margins · Hafiz Mohd Zin</title>
+<meta name="description" content="Using cone-beam CT data to quantify set-up errors, calculate safety margins and optimise image-guided radiotherapy protocols.">
+<link rel="canonical" href="https://hafizmz.github.io/research/igrt/">
+<meta property="og:title" content="Cone-beam CT image guidance and margins · Hafiz Mohd Zin">
+<meta property="og:description" content="Using cone-beam CT data to quantify set-up errors, calculate safety margins and optimise image-guided radiotherapy protocols.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hafizmz.github.io/research/igrt/">
+<meta property="og:image" content="https://hafizmz.github.io/portrait.jpg">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="../../" aria-label="RTI² Research, home"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>RTI² Research</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><span class="burger" aria-hidden="true"></span></button>
+<nav id="site-nav" aria-label="Main"><ul><li><a href="../../about/">About</a></li><li><a href="../../research/" aria-current="page">Research</a></li><li><a href="../../publications/">Publications</a></li><li><a href="../../people/">People</a></li><li><a href="../../software/">Software</a></li><li><a href="../../teaching/">Teaching</a></li><li><a href="../../outreach/">Outreach</a></li><li><a href="../../news/">News</a></li></ul><a class="btn btn-small" href="../../join/">Join us</a></nav>
+</div>
+</header>
+<main id="main">
+
+<section class="wrap block page-top">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Research</a> / <span>Cone-beam CT image guidance and margins</span></nav>
+<div class="proj-head"><div><h1 class="h1">Cone-beam CT image guidance and margins</h1><p class="lead">Using cone-beam CT data to quantify set-up errors, calculate safety margins and optimise image-guided radiotherapy protocols.</p></div>
+<figure class="proj-fig"><svg viewBox="0 0 320 200" role="img" class="fig-svg" aria-hidden="true"><rect width="320" height="200" fill="#EEF3FB"/>
+<circle cx="160" cy="100" r="78" fill="none" stroke="#C9D7F2" stroke-width="14"/>
+<rect x="148" y="10" width="24" height="18" rx="3" fill="#0D1B2E"/><path d="M160 28L118 150M160 28l42 122" stroke="#F2A33A" stroke-width="2"/><path d="M118 150h84" stroke="#F2A33A" stroke-width="2"/>
+<rect x="114" y="160" width="92" height="12" rx="3" fill="#0D1B2E"/>
+<ellipse cx="160" cy="108" rx="44" ry="26" fill="#fff" stroke="#0D1B2E" stroke-width="2"/>
+<path d="M160 108h34M160 108v-30M160 108l-22 16" stroke="#1E4FA3" stroke-width="2.5"/><circle cx="160" cy="108" r="4" fill="#1E4FA3"/>
+<text x="198" y="112" font-family="Inter,sans-serif" font-size="12" fill="#1E4FA3">x</text><text x="156" y="72" font-family="Inter,sans-serif" font-size="12" fill="#1E4FA3">y</text><text x="128" y="134" font-family="Inter,sans-serif" font-size="12" fill="#1E4FA3">z</text></svg><figcaption>Illustration: a cone-beam CT gantry around a patient, with set-up error axes</figcaption></figure></div>
+<div class="proj-grid"><div class="prose"><p>Image-guided radiotherapy (IGRT) corrects the patient's position before each treatment, but how often to image, what tolerances to apply and how large the planning margins should be all depend on local data.</p><p>We developed an automated algorithm that extracts set-up errors from cone-beam CT logs and calculates population margins and offline correction protocols, and we compare CBCT-based approaches for breath-hold treatments. A national survey of IGRT practice in Malaysian radiotherapy centres is in preparation.</p>
+<h2 class="h2">Key papers</h2><ol class="pubs"><li class="pub" data-topic="img"><span class="pub-year">2023</span><div class="pub-body"><p class="pub-title">Comparison of CBCT-based image-guided radiotherapy approaches in the reduction of setup uncertainties during DIBH-RT for left breast cancer</p><p class="pub-meta">Abubakar A, Shaukat SI, Karim NKA, Kassim MZ, Appalanaido GK, <strong>Zin HM*</strong>. <em>Radiation Physics and Chemistry</em> 212:111157.</p><p class="pub-links"><a class="chip-link" href="https://doi.org/10.1016/j.radphyschem.2023.111157">DOI</a></p></div></li><li class="pub" data-topic="img"><span class="pub-year">2021</span><div class="pub-body"><p class="pub-title">Automated algorithm for calculation of setup corrections and planning target volume margins for offline image-guided radiotherapy protocols</p><p class="pub-meta">Abubakar A, Zamri NAM, Shaukat SI, <strong>Mohd Zin H*</strong>. <em>Journal of Applied Clinical Medical Physics</em> 22(7):137–146.</p><p class="pub-links"><a class="chip-link" href="https://doi.org/10.1002/acm2.13291">DOI</a><a class="chip-link" href="https://github.com/hafizmz/IGRTmargins">Code</a></p></div></li></ol></div>
+<aside class="proj-side"><h3 class="h3">Students</h3><ul class="plain"><li>Habib Saad (PhD)</li><li>Auwal Abubakar (PhD, 2022)</li><li>Nada Alia M. Zamri (MSc, 2019)</li></ul><h3 class="h3">Collaborators</h3><p>Radiotherapy centres across Malaysia (IGRT survey)</p><h3 class="h3">Code</h3><ul class="plain"><li><a href="https://github.com/hafizmz/IGRTmargins">IGRTmargins on GitHub</a></li></ul><h3 class="h3">Other research themes</h3><ul class="plain"><li><a href="../3d-dosimetry/">3D dosimetry and optical CT</a></li><li><a href="../surface-imaging-dibh/">Surface imaging for breath-hold breast radiotherapy</a></li><li><a href="../log-file-qa/">Real-time verification with linac log data</a></li><li><a href="../dosimetry-audit/">Dosimetry audit</a></li></ul>
+<a class="btn btn-small mt" href="../../join/">Projects for students</a></aside></div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap foot-grid">
+<div><p class="foot-name">Hafiz Mohd Zin</p><p>Tun Abdullah Ahmad Badawi Cancer Centre, Universiti Sains Malaysia, Bertam, Kepala Batas, Penang</p><p><a href="mailto:hafiz.zin@physics.org">hafiz.zin@physics.org</a></p></div>
+<div><p class="foot-label">Profiles</p><ul class="foot-links">
+<li><a href="https://scholar.google.com/citations?user=lRWyM6EAAAAJ">Google Scholar</a></li><li><a href="https://orcid.org/0000-0002-5679-7210">ORCID</a></li>
+<li><a href="https://www.linkedin.com/in/hafiz-m-zin-2336ba30/">LinkedIn</a></li><li><a href="https://github.com/hafizmz">GitHub</a></li></ul></div>
+<div><p class="foot-label">Site</p><ul class="foot-links"><li><a href="../../news/">News</a></li><li><a href="../../join/">Join us</a></li><li><a href="../../about/#contact">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-base"><span>© 2026 Hafiz Mohd Zin · RTI² Research</span><span>Last updated December 2026</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
