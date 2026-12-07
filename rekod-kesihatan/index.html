@@ -89,6 +89,22 @@
   .modal .box{background:#fff;border-radius:14px;padding:18px;max-width:360px;width:100%}
   .modal .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
   .warnbar{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:.88rem;margin-bottom:12px;display:none}
+  .ubat-sum{border-radius:10px;padding:10px 12px;font-size:.95rem;margin-bottom:10px}
+  .ubat-grp{font-weight:700;font-size:.9rem;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+  .med{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+  .med .mn{flex:1;min-width:0}
+  .med .mname{font-weight:700}
+  .med .mdose{font-size:.85rem;color:var(--muted)}
+  .med .mleft{text-align:right;flex:0 0 auto}
+  .med .mleft .badge{font-size:.9rem}
+  .med .muntil{font-size:.78rem;color:var(--muted);margin-top:3px}
+  .ubat-form{margin-top:14px;padding-top:12px;border-top:2px solid var(--line)}
+  .ubat-form .acts2{display:flex;gap:8px;margin-top:10px}
+  .ubat-form .acts2 button{flex:1;border:none;border-radius:12px;padding:14px 8px;font-size:1.05rem;font-weight:700;cursor:pointer}
+  .ubat-form .b-add{background:var(--accent);color:#fff}
+  .ubat-form .b-fix{background:var(--bg);color:var(--ink);border:1.5px solid var(--line) !important}
+  .ubat-log{font-size:.85rem;color:var(--muted);margin-top:12px}
+  .ubat-log div{padding:4px 0;border-top:1px dashed var(--line)}
   @media (max-width:520px){ .grid{grid-template-columns:1fr 1fr;gap:8px} .tile .val{font-size:1.5rem} body{font-size:18px} .row{gap:6px} .bp-sep{padding-bottom:10px;font-size:1.2rem} input{padding:12px 8px;text-align:center} }
 </style>
 </head>
@@ -138,6 +154,27 @@
     </form>
   </div>
 
+
+  <div class="card" id="ubatCard" style="display:none">
+    <h2>Ubat</h2>
+    <div id="ubatSum"></div>
+    <div id="ubatList"></div>
+    <div class="ubat-form">
+      <legend style="font-weight:700;margin-bottom:6px">Dapat ubat baru / kira semula</legend>
+      <label for="ubatSel">Ubat</label>
+      <select id="ubatSel"></select>
+      <div class="row" style="margin-top:8px">
+        <div><label for="ubatQty">Jumlah (biji)</label><input id="ubatQty" type="number" inputmode="decimal" step="0.5" min="0" max="2000"></div>
+      </div>
+      <div class="acts2">
+        <button type="button" class="b-add" id="ubatAdd">+ Tambah bekalan</button>
+        <button type="button" class="b-fix" id="ubatFix">Betulkan baki</button>
+      </div>
+      <div class="note-small" style="margin-top:6px">Tambah bekalan: masukkan bilangan biji yang baru diterima. Betulkan baki: masukkan bilangan biji yang dikira sekarang.</div>
+      <div class="msg" id="ubatMsg"></div>
+    </div>
+    <div class="ubat-log" id="ubatLog"></div>
+  </div>
 
   <div class="card">
     <h2>Bacaan lepas</h2>
@@ -358,7 +395,92 @@
     $("chart").innerHTML=svg+leg;
   }
 
-  function renderAll(){ renderPeople(); renderLatest(); renderHistory(); renderChart(); }
+  function renderAll(){ renderPeople(); renderLatest(); renderUbat(); renderHistory(); renderChart(); }
+
+  // ---- ubat (stok ubat) ----
+  const UBAT_API="__UBAT_API__";
+  const ubat={meds:[],log:[],loaded:false,busy:false};
+  const ubatReady=()=>KEY&&UBAT_API.indexOf("__")!==0;
+  function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function dayDiff(a,b){ const pa=a.split("-").map(Number), pb=b.split("-").map(Number); return Math.round((Date.UTC(pb[0],pb[1]-1,pb[2])-Date.UTC(pa[0],pa[1]-1,pa[2]))/86400000); }
+  function addDays(s,n){ const p=s.split("-").map(Number); const d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n)); return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate()); }
+  function fmtDate(s){ const p=s.split("-").map(Number); return p[2]+" "+MONTHS[p[1]-1]; }
+  const fmtN = n => (Math.round(n*10)/10).toString();
+  function medInfo(m){
+    if(m.baki==null||!m.perDose||!m.perDay||!m.date) return null;
+    const today=todayStr(), perDay=m.perDose*m.perDay;
+    const left=Math.max(0, m.baki - perDay*Math.max(0,dayDiff(m.date,today)));
+    const days=Math.floor(left/perDay + 1e-9);              // hari penuh termasuk hari ini
+    const lastDay=addDays(today, days-1);
+    const st = days<=0 ? "bad" : days<=7 ? "bad" : days<=14 ? "warn" : "ok";
+    return {left,days,lastDay,st};
+  }
+  function myMeds(){ return ubat.meds.filter(m=>m.active && m.p===current); }
+  function renderUbat(){
+    const card=$("ubatCard");
+    const list=myMeds();
+    if(!ubatReady()||!ubat.loaded||!list.length){ card.style.display="none"; return; }
+    card.style.display="block";
+    const infos=list.map(m=>({m,i:medInfo(m)}));
+    const low=infos.filter(x=>x.i&&x.i.days<=7), soon=infos.filter(x=>x.i&&x.i.days>7&&x.i.days<=14);
+    let sum="";
+    if(low.length) sum+=`<div class="ubat-sum s-bad"><b>Hampir habis (7 hari atau kurang):</b> ${low.map(x=>esc(x.m.name)).join(", ")}</div>`;
+    if(soon.length) sum+=`<div class="ubat-sum s-warn"><b>Habis dalam 2 minggu:</b> ${soon.map(x=>esc(x.m.name)).join(", ")}</div>`;
+    if(!sum) sum=`<div class="ubat-sum s-ok">Semua ubat cukup untuk lebih 2 minggu.</div>`;
+    $("ubatSum").innerHTML=sum;
+    const GROUPS=[["Pagi",["Pagi"]],["Malam",["Malam"]],["Pagi & malam",["Pagi & malam"]],["Bila perlu / lain-lain",null]];
+    const known=["Pagi","Malam","Pagi & malam"];
+    let html="";
+    GROUPS.forEach(([title,keys])=>{
+      const g=infos.filter(x=>keys?keys.includes(x.m.when):!known.includes(x.m.when));
+      if(!g.length) return;
+      html+=`<div class="ubat-grp">${esc(title)}</div>`;
+      g.forEach(({m,i})=>{
+        const right = i
+          ? `<span class="badge s-${i.st}">${fmtN(i.left)} biji</span><div class="muntil">${i.days<=0?"Sudah habis":"cukup sampai "+fmtDate(i.lastDay)}</div>`
+          : `<span class="badge s-none">—</span><div class="muntil">tidak dikira</div>`;
+        html+=`<div class="med"><div class="mn"><div class="mname">${esc(m.name)}</div><div class="mdose">${esc(m.dose||"")}${m.perDay>1?" · "+m.perDay+" kali sehari":""}</div></div><div class="mleft">${right}</div></div>`;
+      });
+    });
+    $("ubatList").innerHTML=html;
+    const sel=$("ubatSel"), prev=sel.value;
+    sel.innerHTML=`<option value="">— Pilih ubat —</option>`+list.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
+    if(list.some(m=>m.id===prev)) sel.value=prev;
+    const lg=ubat.log.filter(l=>l.p===current).slice(0,5);
+    $("ubatLog").innerHTML = lg.length ? `<div style="border:none;font-weight:600">Rekod terkini</div>`+lg.map(l=>`<div>${esc(fmtDate(l.t))} · ${esc(l.name)} · ${esc(l.type)}${l.qty!=null?" "+fmtN(l.qty)+" biji":""}${l.after!=null?" → baki "+fmtN(l.after):""}</div>`).join("") : "";
+  }
+  function applyUbat(j){
+    ubat.meds=(j.meds||[]).map(m=>Object.assign({},m,{baki:m.baki==null?null:Number(m.baki)}));
+    ubat.log=j.log||[]; ubat.loaded=true; renderUbat();
+  }
+  async function loadUbat(){
+    if(!ubatReady()) return;
+    try{
+      const r=await fetch(UBAT_API+"?k="+encodeURIComponent(KEY),{cache:"no-store"});
+      const j=await r.json(); if(j.ok) applyUbat(j);
+    }catch(e){ /* senyap: bahagian ubat cuma tidak dipaparkan */ }
+  }
+  function ubatMsg(t,c){ const m=$("ubatMsg"); m.textContent=t; m.className="msg "+(c||""); }
+  async function ubatSave(action){
+    if(ubat.busy) return;
+    const id=$("ubatSel").value, qty=num($("ubatQty").value);
+    if(!id){ ubatMsg("Pilih ubat dahulu.","err"); return; }
+    if(qty==null||qty<0||qty>2000){ ubatMsg("Masukkan bilangan biji (cth: 30).","err"); return; }
+    const m=ubat.meds.find(x=>x.id===id);
+    const q = action==="terima" ? `Tambah ${fmtN(qty)} biji ${m.name}?` : `Tukar baki ${m.name} kepada ${fmtN(qty)} biji?`;
+    if(!(await ask(q,false))) return;
+    ubat.busy=true; $("ubatAdd").disabled=$("ubatFix").disabled=true; ubatMsg("Sedang simpan…","");
+    try{
+      const r=await fetch(UBAT_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:KEY,action,id,qty})});
+      const j=await r.json();
+      if(j.meds) applyUbat(j);
+      if(!j.ok){ ubatMsg(j.error==="denied"?"Kod dalam pautan salah.":"Gagal simpan: "+(j.error||"ralat"),"err"); return; }
+      $("ubatQty").value=""; ubatMsg((action==="terima"?"Bekalan ditambah":"Baki dikemaskini")+" ✓","good");
+    }catch(e){ ubatMsg("Gagal simpan — semak internet dan cuba lagi.","err"); }
+    finally{ ubat.busy=false; $("ubatAdd").disabled=$("ubatFix").disabled=false; }
+  }
+  $("ubatAdd").onclick=()=>ubatSave("terima");
+  $("ubatFix").onclick=()=>ubatSave("kira");
 
   // ---- simpan ke Google Sheets ----
   let saving=false;
@@ -372,6 +494,7 @@
     if(!KEY){ showWarn("Pautan tidak lengkap. Sila buka app melalui pautan penuh yang Hafiz beri."); return; }
     if(API.indexOf("__")===0){ showWarn("App belum disambung ke Google Sheets."); return; }
     $("history").innerHTML='<div class="empty">Memuatkan bacaan…</div>';
+    loadUbat();
     try{
       const r=await fetch(API+"?k="+encodeURIComponent(KEY),{cache:"no-store"});
       const j=await r.json();
