@@ -33,7 +33,7 @@ BIO = [
 ]
 
 COLLABORATORS = [
-    "IAEA", "Osaka University", "Universitas Indonesia", "Universiti Malaya", "Universiti Teknologi MARA (UiTM)",
+    "International Atomic Energy Agency (IAEA)", "Osaka University", "Universitas Indonesia", "Universiti Malaya", "Universiti Teknologi MARA (UiTM)",
 ]
 
 MAMP = "As President, I lead MAMP's 2026 strategic roadmap, which sets out to move the association for sustainability from individuals' efforts to working systems. Its three priorities are stronger governance with a digitised, sustainable secretariat; closer engagement with stakeholders, from a national expertise database to a path towards professional certification; and a more united community across public, private, academic and East Malaysian medical physicists."
