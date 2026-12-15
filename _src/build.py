@@ -125,6 +125,12 @@ def section_head(label, title, intro=""):
     return f'<header class="sec-head"><p class="eyebrow">{label}</p><h2>{title}</h2>{i}</header>'
 
 
+def sdg_badge():
+    return ('<p class="sdg"><span class="sdg-num" aria-hidden="true">3</span>'
+            '<span><strong>Sustainable Development Goal 3</strong> · Good health and well-being. '
+            'This research supports safer, more precise and more accessible cancer radiotherapy.</span></p>')
+
+
 # ------------------------------------------------------------------ layout
 def page(path, title, body, desc, current="", extra_head=""):
     depth = path.count("/")
@@ -232,6 +238,7 @@ def build_home():
 </section>
 <section class="tint"><div class="wrap block">
 {section_head("Research", "Radiotherapy imaging &amp; instrumentation", "Translating novel image sensors and radiation detectors into the radiotherapy clinic, from measuring dose in three dimensions to confirming, in real time, that the patient and the beam are where the plan expects.")}
+{sdg_badge()}
 <div class="tiles">{tiles}</div>
 </div></section>
 <section class="wrap block">
@@ -297,6 +304,7 @@ def build_research():
     body = f'''
 <section class="wrap block page-top">
 {section_head("Research", "Radiotherapy imaging &amp; instrumentation", "My research translates novel image sensors and radiation detectors into the radiotherapy clinic. The aim is more precise targeted radiotherapy, through better image guidance and real-time tracking of what the machine actually delivers.")}
+{sdg_badge()}
 <div class="projects">{cards}</div>
 </section>
 <section class="tint"><div class="wrap block" id="facilities">
