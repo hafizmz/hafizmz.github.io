@@ -171,7 +171,9 @@ p{margin:0 0 1em}
 .cta-card{padding:32px}
 .cta-card h2{margin-bottom:10px}.cta-card p{color:var(--muted)}
 .cta-card.dark p{color:#C9D3E3}
-.hero .eyebrow{text-transform:none;letter-spacing:.02em;font-size:14px}
+.hero .eyebrow{text-transform:none;letter-spacing:.01em;font-size:22px;font-weight:600;line-height:1.2;margin-bottom:6px}
+.name-block{display:inline-block}
+.title-line span,.name-block h1 span{white-space:nowrap}
 .proj-side p{font-size:15px}
 .cta-card.dark:hover{border-color:var(--sky);color:#fff}
 @media (max-width:760px){.two-cta{grid-template-columns:1fr}}

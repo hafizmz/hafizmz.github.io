@@ -1,4 +1,20 @@
-// Mobile menu and publication filters
+// Mobile menu, title fitting and publication filters
+(function () {
+  // Make the title line exactly as wide as the name above the fold
+  var t = document.querySelector('.title-line span');
+  var n = document.querySelector('.name-block h1 span');
+  if (!t || !n) return;
+  function fit() {
+    t.style.fontSize = '';
+    var tw = t.getBoundingClientRect().width, nw = n.getBoundingClientRect().width;
+    if (!tw || !nw) return;
+    var fs = parseFloat(getComputedStyle(t).fontSize) * nw / tw;
+    t.style.fontSize = Math.max(13, Math.min(fs, 40)) + 'px';
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var r; window.addEventListener('resize', function () { clearTimeout(r); r = setTimeout(fit, 100); });
+})();
 (function () {
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('site-nav');

@@ -222,8 +222,8 @@ def build_home():
 <section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-text">
-<p class="eyebrow">{SITE['title_line']}</p>
-<h1>{SITE['name']}, PhD</h1>
+<div class="name-block"><p class="eyebrow title-line"><span>{SITE['title_line']}</span></p>
+<h1><span>{SITE['name']}, PhD</span></h1></div>
 <p class="lead">{INTRO}</p>
 <ul class="roles">{roles}</ul>
 <div class="cta-row"><a class="btn" href="{pre}research/">Explore the research</a><a class="btn btn-ghost" href="{pre}join/">Study with me</a></div>
