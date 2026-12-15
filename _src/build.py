@@ -126,10 +126,12 @@ def section_head(label, title, intro=""):
     return f'<header class="sec-head">{e}<h2>{title}</h2>{i}</header>'
 
 
-def sdg_badge():
-    return ('<p class="sdg"><span class="sdg-num" aria-hidden="true">3</span>'
-            '<span><strong>Sustainable Development Goal 3</strong> · Good health and well-being. '
-            'This research supports safer, more precise and more accessible cancer radiotherapy.</span></p>')
+def sdg_badge(pre=""):
+    return (f'<div class="sdg">'
+            f'<img class="sdg-icon" src="{pre}assets/sdg-goal-03.png" alt="Sustainable Development Goal 3: Good health and well-being" width="96" height="96">'
+            f'<div class="sdg-text"><img class="sdg-logo" src="{pre}assets/sdg-logo.png" alt="Sustainable Development Goals" width="240" height="44">'
+            f'<p>This research supports <a href="https://sdgs.un.org/goals/goal3">SDG 3, good health and well-being</a>, through safer, more precise and more accessible cancer radiotherapy.</p>'
+            f'<p class="sdg-note">The content of this website has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States.</p></div></div>')
 
 
 # ------------------------------------------------------------------ layout
@@ -239,7 +241,7 @@ def build_home():
 </section>
 <section class="tint"><div class="wrap block">
 {section_head("Research", "Radiotherapy imaging &amp; instrumentation", "Translating novel image sensors and radiation detectors into the radiotherapy clinic, from measuring dose in three dimensions to confirming, in real time, that the patient and the beam are where the plan expects.")}
-{sdg_badge()}
+{sdg_badge(pre)}
 <div class="tiles">{tiles}</div>
 </div></section>
 <section class="wrap block">
@@ -305,7 +307,7 @@ def build_research():
     body = f'''
 <section class="wrap block page-top">
 {section_head("Research", "Radiotherapy imaging &amp; instrumentation", "My research translates novel image sensors and radiation detectors into the radiotherapy clinic. The aim is more precise targeted radiotherapy, through better image guidance and real-time tracking of what the machine actually delivers.")}
-{sdg_badge()}
+{sdg_badge(pre)}
 <div class="projects">{cards}</div>
 </section>
 <section class="tint"><div class="wrap block" id="facilities">
@@ -483,6 +485,8 @@ def write_assets():
     os.makedirs(a, exist_ok=True)
     for f in ("site.css", "site.js", "icon.svg"):
         shutil.copy(os.path.join(SRC, f), os.path.join(a, f))
+    for f in os.listdir(os.path.join(SRC, "img")):
+        shutil.copy(os.path.join(SRC, "img", f), os.path.join(a, f))
 
 
 def write_sitemap():
