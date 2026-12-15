@@ -5,7 +5,7 @@ SITE = {
     "name": "Hafiz Mohd Zin",
     "brand": "RTI² Research",
     "tagline": "Radiotherapy Imaging & Instrumentation",
-    "title_line": "Associate Professor of Medical Physics · PhD, MInstP",
+    "title_line": "Associate Professor of Medical Physics",
     "email": "hafiz.zin@physics.org",
     "office": "Tun Abdullah Ahmad Badawi Cancer Centre, Universiti Sains Malaysia, Bertam, Kepala Batas, Penang",
     "scholar": "https://scholar.google.com/citations?user=lRWyM6EAAAAJ",
@@ -18,8 +18,8 @@ SITE = {
 }
 
 ROLES = [
-    "Head, Department of Biomedical Imaging, Tun Abdullah Ahmad Badawi Cancer Centre, Universiti Sains Malaysia",
     "Medical physicist, Oncology & Radiotherapy Unit, Tun Abdullah Ahmad Badawi Cancer Centre",
+    "Head, Department of Biomedical Imaging, Tun Abdullah Ahmad Badawi Cancer Centre, Universiti Sains Malaysia",
     "President, Malaysian Association of Medical Physics (MAMP)",
     "Editor-in-Chief, <em>Physics and Technology in Medicine</em>",
 ]
@@ -41,14 +41,43 @@ MAMP = "As President, I lead MAMP's 2026 strategic roadmap, which sets out to mo
 SERVICE = [
     ("Malaysian Association of Medical Physics", "President"),
     ("<em>Physics and Technology in Medicine</em>", "Editor-in-Chief (2024–present); Section Editor (2020–2023)"),
-    ("<em>Heliyon</em> Physics, Cell Press", "Associate Editor, medical physics (2024–present)"),
+    ("<em>Heliyon</em> Physics, Cell Press", "Associate Editor, medical physics (2024–2026)"),
     ("<em>Journal of Biomedical &amp; Clinical Sciences</em>", "Editorial board (2018–present)"),
-    ("Institute of Physics (UK)", "Member (MInstP)"),
 ]
 
 # ---------------------------------------------------------------- research
 # key: slug used in the URL /research/<slug>/
 PROJECTS = [
+    {
+        "slug": "log-file-qa",
+        "title": "Real-time verification with linac log data",
+        "short": "Using the treatment machine's own log data for real-time and phantom-less patient-specific quality assurance.",
+        "fig": "log",
+        "alt": "Illustration: multileaf collimator leaves and a recorded machine trace being compared",
+        "body": [
+            "Every digital linear accelerator records what it actually delivers: leaf positions, gantry angle and dose, many times a second. This work started with high-speed CMOS sensors for real-time VMAT verification during my PhD, and continues with methods that use the machine's log data to check treatments as they are delivered.",
+            "We have validated log-data methods for patient-specific QA of IMRT and VMAT, characterised detector arrays against log data, and developed the SafeRT software for safe treatment delivery. Current PhD projects extend this to motion-adapted radiotherapy and phantom-less QA.",
+        ],
+        "papers": ["zin2013", "uwais2023", "chuah2025"],
+        "people": ["Fatima Adel Jibri U'wais (PhD)", "Mohd Haris Ridzuan Ooi Abdullah (PhD)", "Chuah Kai Wei (MSc, 2025)", "Nur Shaheera Midi (MSc, 2017)", "Kasmayanti Sakaria (MSc, 2019)"],
+        "partners": "Universiti Malaya",
+        "code": [("gamma", "https://github.com/hafizmz/gamma")],
+    },
+    {
+        "slug": "dosimetry-audit",
+        "title": "Dosimetry audit",
+        "short": "End-to-end and remote audits that check whether radiotherapy centres deliver the dose they plan.",
+        "fig": "audit",
+        "alt": "Illustration: a head phantom with a dosimeter insert and a checkmark",
+        "body": [
+            "Independent dosimetry audits catch errors that a centre's own checks can miss. A level III (end-to-end) audit sends a phantom through the whole treatment chain, from CT scan and planning to delivery.",
+            "We built an anthropomorphic phantom with a bespoke PRESAGE® insert for 3D end-to-end audit and tested the dosimeter's stability over the audit timescale. We are also developing remote audits that use virtual linac log data, and contribute to multicentre studies of IMRT practice and plan quality in Malaysia.",
+        ],
+        "papers": ["mohyedin2024", "mohyedin2025", "hizam2019", "hizam2021"],
+        "people": [],
+        "partners": "UiTM; Universiti Malaya",
+        "code": [],
+    },
     {
         "slug": "3d-dosimetry",
         "title": "3D dosimetry and optical CT",
@@ -93,36 +122,6 @@ PROJECTS = [
         "people": ["Habib Saad (PhD)", "Auwal Abubakar (PhD, 2022)", "Nada Alia M. Zamri (MSc, 2019)"],
         "partners": "Radiotherapy centres across Malaysia (IGRT survey)",
         "code": [("IGRTmargins", "https://github.com/hafizmz/IGRTmargins")],
-    },
-    {
-        "slug": "log-file-qa",
-        "title": "Real-time verification with linac log data",
-        "short": "Using the treatment machine's own log data for real-time and phantom-less patient-specific quality assurance.",
-        "fig": "log",
-        "alt": "Illustration: multileaf collimator leaves and a recorded machine trace being compared",
-        "body": [
-            "Every digital linear accelerator records what it actually delivers: leaf positions, gantry angle and dose, many times a second. This work started with high-speed CMOS sensors for real-time VMAT verification during my PhD, and continues with methods that use the machine's log data to check treatments as they are delivered.",
-            "We have validated log-data methods for patient-specific QA of IMRT and VMAT, characterised detector arrays against log data, and developed the SafeRT software for safe treatment delivery. Current PhD projects extend this to motion-adapted radiotherapy and phantom-less QA.",
-        ],
-        "papers": ["zin2013", "uwais2023", "chuah2025"],
-        "people": ["Fatima Adel Jibri U'wais (PhD)", "Mohd Haris Ridzuan Ooi Abdullah (PhD)", "Chuah Kai Wei (MSc, 2025)", "Nur Shaheera Midi (MSc, 2017)", "Kasmayanti Sakaria (MSc, 2019)"],
-        "partners": "Universiti Malaya",
-        "code": [("gamma", "https://github.com/hafizmz/gamma")],
-    },
-    {
-        "slug": "dosimetry-audit",
-        "title": "Dosimetry audit",
-        "short": "End-to-end and remote audits that check whether radiotherapy centres deliver the dose they plan.",
-        "fig": "audit",
-        "alt": "Illustration: a head phantom with a dosimeter insert and a checkmark",
-        "body": [
-            "Independent dosimetry audits catch errors that a centre's own checks can miss. A level III (end-to-end) audit sends a phantom through the whole treatment chain, from CT scan and planning to delivery.",
-            "We built an anthropomorphic phantom with a bespoke PRESAGE® insert for 3D end-to-end audit and tested the dosimeter's stability over the audit timescale. We are also developing remote audits that use virtual linac log data, and contribute to multicentre studies of IMRT practice and plan quality in Malaysia.",
-        ],
-        "papers": ["mohyedin2024", "mohyedin2025", "hizam2019", "hizam2021"],
-        "people": [],
-        "partners": "UiTM; Universiti Malaya",
-        "code": [],
     },
 ]
 
@@ -254,11 +253,11 @@ NEWS = [
 
 # ---------------------------------------------------------------- join us
 JOIN_TOPICS = [
+    ("Real-time verification", "log-file-qa", "Linac log data for real-time and phantom-less patient-specific QA."),
+    ("Dosimetry audit", "dosimetry-audit", "End-to-end and remote audits for radiotherapy centres."),
     ("3D dosimetry", "3d-dosimetry", "Optical CT readout of PRESAGE® dosimeters for complex photon and proton treatments."),
     ("Surface imaging", "surface-imaging-dibh", "ToF–CMOS cameras for breath-hold breast radiotherapy, with AI-driven planning (RUTrans)."),
     ("Image guidance", "igrt", "Cone-beam CT optimisation, set-up error analysis and margins."),
-    ("Real-time verification", "log-file-qa", "Linac log data for real-time and phantom-less patient-specific QA."),
-    ("Dosimetry audit", "dosimetry-audit", "End-to-end and remote audits for radiotherapy centres."),
 ]
 JOIN_CHECKLIST = [
     "Your CV",

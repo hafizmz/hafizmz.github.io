@@ -216,7 +216,7 @@ def build_home():
 <div class="wrap hero-grid">
 <div class="hero-text">
 <p class="eyebrow">{SITE['title_line']}</p>
-<h1>{SITE['name']}</h1>
+<h1>{SITE['name']}, PhD</h1>
 <p class="lead">{INTRO}</p>
 <ul class="roles">{roles}</ul>
 <div class="cta-row"><a class="btn" href="{pre}research/">Explore the research</a><a class="btn btn-ghost" href="{pre}join/">Study with me</a></div>
@@ -272,7 +272,7 @@ def build_about():
 </div>
 </div></section>
 <section class="wrap block" id="contact">
-{section_head("Contact", "Talks, collaborations &amp; students", "For research collaboration, PhD supervision, invited talks, interviews or school visits, please get in touch by email.")}
+{section_head("Contact", "Get in touch", "For interviews or outreach programmes, please get in touch by email.")}
 <dl class="contact">
 <div><dt>Email</dt><dd><a href="mailto:{SITE['email']}">{SITE['email']}</a></dd></div>
 <div><dt>Office</dt><dd>{SITE['office']}</dd></div>
@@ -374,10 +374,8 @@ def build_people():
 <div class="pi card"><img src="{root}portrait.jpg" alt="" width="96" height="96"><div><h3>{SITE['name']}</h3><p>Principal investigator · Associate Professor of Medical Physics</p><a href="{pre}about/">Biography →</a></div></div>
 <h2 class="h2">Current PhD students</h2>
 <div class="table-wrap"><table class="table">{thead.format("Since")}<tbody>{cur}</tbody></table></div>
-<h2 class="h2">Graduates (main supervisor)</h2>
+<h2 class="h2">Graduates</h2>
 <div class="table-wrap"><table class="table">{thead.format("Years")}<tbody>{alu}</tbody></table></div>
-<h2 class="h2">Graduates (co-supervisor)</h2>
-<div class="table-wrap"><table class="table">{thead.format("Years")}<tbody>{cos}</tbody></table></div>
 <div class="card mt"><h3>Interested in joining?</h3><p>See the research areas and how to apply.</p><a class="btn btn-small" href="{pre}join/">Join us</a></div>
 </section>
 '''
