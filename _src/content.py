@@ -184,6 +184,8 @@ TOPICS = [("all", "All"), ("dos", "Dosimetry"), ("img", "Imaging & IGRT"), ("qa"
 CURRENT = [
     ("Fatima Adel Jibri U'wais", "PhD Medical Physics", "Real-time patient-specific QA for motion-adapted radiotherapy using linac log data", "2025", "log-file-qa"),
     ("Mohd Haris Ridzuan Ooi Abdullah", "PhD Medical Physics", "Phantom-less patient-specific QA for advanced radiotherapy", "2025", "log-file-qa"),
+    ("Tan Hui Sin", "MSc by research (part-time)", "Dosimetric and geometric verification in image-guided VMAT for nasopharyngeal carcinoma: a single-site study", "2025", "igrt"),
+    ("Muhammad Norezzuan Abu Bakar", "MSc by research (part-time)", "Quantitative CT image quality metrics based on anatomic features, using a head and neck phantom", "2025", ""),
     ("Habib Saad", "PhD Radiotherapy", "Optimisation of cone-beam CT imaging with the aid of a time-of-flight imaging system", "2024", "igrt"),
     ("Xu Yi", "PhD Radiotherapy", "Machine-learning prediction of cardiotoxicity in radiotherapy patients", "2024", ""),
     ("Nur Aqila Mazlan", "PhD Radiotherapy", "Optimisation of a ToF–CMOS system for deep inspiration breath-hold radiotherapy", "2023", "surface-imaging-dibh"),

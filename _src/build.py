@@ -372,7 +372,7 @@ def build_people():
 <section class="wrap block page-top">
 {section_head("People", "Research group", "Postgraduate researchers I supervise at the Tun Abdullah Ahmad Badawi Cancer Centre, USM. Over 20 undergraduate and postgraduate dissertations and clinical trainees have also been mentored in radiotherapy physics.")}
 <div class="pi card"><img src="{root}portrait.jpg" alt="" width="96" height="96"><div><h3>{SITE['name']}</h3><p>Principal investigator · Associate Professor of Medical Physics</p><a href="{pre}about/">Biography →</a></div></div>
-<h2 class="h2">Current PhD students</h2>
+<h2 class="h2">Current students</h2>
 <div class="table-wrap"><table class="table">{thead.format("Since")}<tbody>{cur}</tbody></table></div>
 <h2 class="h2">Graduates</h2>
 <div class="table-wrap"><table class="table">{thead.format("Years")}<tbody>{alu}</tbody></table></div>
@@ -411,7 +411,7 @@ def build_teaching():
 <section class="wrap block page-top">
 {section_head("Teaching & supervision", "Training the next medical physicists")}
 <div class="course-grid">{cards}</div>
-<div class="card dark mt"><p class="eyebrow">Research supervision</p><h3>MSc and PhD by research</h3><p>Six postgraduate researchers have graduated with me as main supervisor and five PhD students are in progress.</p><div class="cta-row"><a class="btn btn-light" href="{pre}people/">Meet the group</a><a class="btn btn-ghost-light" href="{pre}join/">Join us</a></div></div>
+<div class="card dark mt"><p class="eyebrow">Research supervision</p><h3>MSc and PhD by research</h3><p>Six postgraduate researchers have graduated with me as main supervisor, and five PhD and two MSc students are in progress.</p><div class="cta-row"><a class="btn btn-light" href="{pre}people/">Meet the group</a><a class="btn btn-ghost-light" href="{pre}join/">Join us</a></div></div>
 </section>
 '''
     page(path, "Teaching", body, "Teaching and postgraduate supervision in medical physics.", path)
