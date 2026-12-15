@@ -7,7 +7,7 @@ SITE = {
     "tagline": "Radiotherapy Imaging & Instrumentation",
     "title_line": "Associate Professor of Medical Physics",
     "email": "hafiz.zin@physics.org",
-    "office": "Tun Abdullah Ahmad Badawi Cancer Centre, Universiti Sains Malaysia, Bertam, Kepala Batas, Penang",
+    "office": "Tun Abdullah Ahmad Badawi Cancer Centre, Universiti Sains Malaysia, Bertam, Kepala Batas, Penang, Malaysia",
     "scholar": "https://scholar.google.com/citations?user=lRWyM6EAAAAJ",
     "orcid": "https://orcid.org/0000-0002-5679-7210",
     "linkedin": "https://www.linkedin.com/in/hafiz-m-zin-2336ba30/",
