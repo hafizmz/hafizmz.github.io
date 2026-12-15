@@ -183,7 +183,6 @@ def page(path, title, body, desc, current="", extra_head=""):
 <div><p class="foot-label">Site</p><ul class="foot-links"><li><a href="{pre}news/">News</a></li><li><a href="{pre}join/">Join us</a></li><li><a href="{pre}about/#contact">Contact</a></li></ul></div>
 </div>
 <div class="wrap foot-base"><span>© 2026 {SITE['name']} · {SITE['brand']}</span><span>Last updated {SITE['updated']}</span></div>
-<div class="wrap foot-note"><p>The Sustainable Development Goals logo and icons are used for information. The content of this website has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States.</p></div>
 </footer>
 <script src="{pre}assets/site.js" defer></script>
 </body>
