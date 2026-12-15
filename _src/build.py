@@ -227,7 +227,7 @@ def build_home():
 <h1><span>{SITE['name']}, PhD</span></h1></div>
 <p class="lead">{INTRO}</p>
 <ul class="roles">{roles}</ul>
-<div class="cta-row"><a class="btn" href="{pre}research/">Explore the research</a><a class="btn btn-ghost" href="{pre}join/">Study with me</a></div>
+<div class="cta-row"><a class="btn" href="{pre}research/">Explore the research</a><a class="btn btn-ghost" href="{pre}join/">Study with Hafiz</a></div>
 </div>
 <div class="hero-photo"><img src="{root}portrait.jpg" alt="Portrait of {SITE['name']}" width="320" height="380"></div>
 </div>
