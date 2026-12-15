@@ -18,7 +18,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 PUB = {p["id"]: p for p in PUBS}
 
 NAV = [("about/", "About"), ("research/", "Research"), ("publications/", "Publications"),
-       ("people/", "People"), ("software/", "Software"), ("teaching/", "Teaching"),
+       ("people/", "People"), ("code/", "Code"), ("teaching/", "Teaching"),
        ("outreach/", "Outreach"), ("news/", "News")]
 
 esc = html.escape
@@ -391,7 +391,7 @@ def build_people():
 
 
 def build_software():
-    path = "software/"
+    path = "code/"
     pre, root = rel(path)
     cards = ""
     for s in SOFTWARE:
@@ -403,12 +403,12 @@ def build_software():
         cards += f'<article class="card sw"><p class="eyebrow">{esc(meta)}</p><h3>{esc(s["name"])}</h3><p>{esc(s["desc"])}</p>{cite}<a class="btn btn-small btn-ghost" href="{s["repo"]}">View on GitHub</a></article>'
     body = f'''
 <section class="wrap block page-top">
-{section_head("Software & data", "Code from the lab", f"Research code is shared on <a href=\"{SITE['github']}\">GitHub</a>. If you use it, please cite the related paper.")}
+{section_head("Code", "Code from the lab", f"Research code is shared on <a href=\"{SITE['github']}\">GitHub</a>. If you use it, please cite the related paper.")}
 <div class="sw-grid">{cards}</div>
 <div class="card mt"><h3>SafeRT</h3><p>Software for safe radiotherapy treatment delivery using linac log data, registered with MyIPO (versions 1.0 and 2.0). Contact me about access or collaboration.</p></div>
 </section>
 '''
-    page(path, "Software", body, "Research software for radiotherapy QA, image guidance and education.", path)
+    page(path, "Code", body, "Research code for radiotherapy QA, image guidance and education.", path)
 
 
 def build_teaching():
@@ -487,7 +487,7 @@ def write_assets():
 def write_sitemap():
     if SUB:
         return
-    urls = ["", "about/", "research/", "publications/", "people/", "software/", "teaching/", "outreach/", "news/", "join/"]
+    urls = ["", "about/", "research/", "publications/", "people/", "code/", "teaching/", "outreach/", "news/", "join/"]
     urls += [f"research/{p['slug']}/" for p in PROJECTS]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += "".join(f"<url><loc>{SITE['url']}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
