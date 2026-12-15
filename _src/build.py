@@ -305,7 +305,7 @@ def build_research():
     fac = "".join(f"<li>{f}</li>" for f in FACILITIES)
     body = f'''
 <section class="wrap block page-top">
-{section_head("Research", "Radiotherapy imaging &amp; instrumentation", "My research translates novel image sensors and radiation detectors into the radiotherapy clinic. The aim is more precise targeted radiotherapy, through better image guidance and real-time tracking of what the machine actually delivers.")}
+{section_head("Research", "Radiotherapy imaging &amp; instrumentation", "Hafiz's research translates novel image sensors and radiation detectors into the radiotherapy clinic. The aim is more precise targeted radiotherapy, through better image guidance and real-time tracking of what the machine actually delivers.")}
 {sdg_badge(pre)}
 <div class="projects">{cards}</div>
 </section>
@@ -358,7 +358,7 @@ def build_publications():
         f'<button type="button" class="filter" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>' for k, v in TOPICS)
     body = f'''
 <section class="wrap block page-top">
-{section_head("Publications", "Journal articles &amp; books", f"Selected peer-reviewed work, grouped by year. My name is in bold; * marks corresponding author. The complete record is on <a href=\"{SITE['scholar']}\">Google Scholar</a> and <a href=\"{SITE['orcid']}\">ORCID</a>.")}
+{section_head("Publications", "Journal articles &amp; books", f"Selected peer-reviewed work, grouped by year. Hafiz's name is in bold; * marks corresponding author. The complete record is on <a href=\"{SITE['scholar']}\">Google Scholar</a> and <a href=\"{SITE['orcid']}\">ORCID</a>.")}
 <div class="filters" role="group" aria-label="Filter by topic">{chips}</div>
 <p class="small" id="count" aria-live="polite"></p>
 {groups}
@@ -380,7 +380,7 @@ def build_people():
     thead = '<thead><tr><th scope="col">Name</th><th scope="col">Degree</th><th scope="col">Thesis</th><th scope="col">{}</th></tr></thead>'
     body = f'''
 <section class="wrap block page-top">
-{section_head("People", "Research group", "Postgraduate researchers I supervise at the Tun Abdullah Ahmad Badawi Cancer Centre, USM. Over 20 undergraduate and postgraduate dissertations and clinical trainees have also been mentored in radiotherapy physics.")}
+{section_head("People", "Research group", "Postgraduate researchers supervised by Hafiz at the Tun Abdullah Ahmad Badawi Cancer Centre, USM. Over 20 undergraduate and postgraduate dissertations and clinical trainees have also been mentored in radiotherapy physics.")}
 <div class="pi card"><img src="{root}portrait.jpg" alt="" width="96" height="96"><div><h3>{SITE['name']}</h3><p>Principal investigator · Associate Professor of Medical Physics</p><a href="{pre}about/">Biography →</a></div></div>
 <h2 class="h2">Current students</h2>
 <div class="table-wrap"><table class="table">{thead.format("Since")}<tbody>{cur}</tbody></table></div>
@@ -407,7 +407,7 @@ def build_software():
 <section class="wrap block page-top">
 {section_head("Code", "Code from the lab", f"Research code is shared on <a href=\"{SITE['github']}\">GitHub</a>. If you use it, please cite the related paper.")}
 <div class="sw-grid">{cards}</div>
-<div class="card mt"><h3>SafeRT</h3><p>Software for safe radiotherapy treatment delivery using linac log data, registered with MyIPO (versions 1.0 and 2.0). Contact me about access or collaboration.</p></div>
+<div class="card mt"><h3>SafeRT</h3><p>Software for safe radiotherapy treatment delivery using linac log data, registered with MyIPO (versions 1.0 and 2.0). Contact Hafiz about access or collaboration.</p></div>
 </section>
 '''
     page(path, "Code", body, "Research code for radiotherapy QA, image guidance and education.", path)
@@ -421,7 +421,7 @@ def build_teaching():
 <section class="wrap block page-top">
 {section_head("Teaching & supervision", "Training the next medical physicists")}
 <div class="course-grid">{cards}</div>
-<div class="card dark mt"><p class="eyebrow">Research supervision</p><h3>MSc and PhD by research</h3><p>Six postgraduate researchers have graduated with me as main supervisor, and five PhD and two MSc students are in progress.</p><div class="cta-row"><a class="btn btn-light" href="{pre}people/">Meet the group</a><a class="btn btn-ghost-light" href="{pre}join/">Join us</a></div></div>
+<div class="card dark mt"><p class="eyebrow">Research supervision</p><h3>MSc and PhD by research</h3><p>Six postgraduate researchers have graduated with Hafiz as main supervisor, and five PhD and two MSc students are in progress.</p><div class="cta-row"><a class="btn btn-light" href="{pre}people/">Meet the group</a><a class="btn btn-ghost-light" href="{pre}join/">Join us</a></div></div>
 </section>
 '''
     page(path, "Teaching", body, "Teaching and postgraduate supervision in medical physics.", path)
@@ -439,7 +439,7 @@ def build_outreach():
 </section>
 <section class="tint"><div class="wrap block">
 {section_head("In the community", "Talks and public engagement")}
-<div class="prose"><p>Through the Malaysian Association of Medical Physics I help run public events such as Radiation Awareness Week and the International Day of Medical Physics. {OUTREACH_EARLIER}</p>
+<div class="prose"><p>Through the Malaysian Association of Medical Physics, Hafiz helps run public events such as Radiation Awareness Week and the International Day of Medical Physics. {OUTREACH_EARLIER}</p>
 <p>For school visits or talks, please <a href="{pre}about/#contact">get in touch</a>.</p></div>
 </div></section>
 '''
@@ -465,12 +465,12 @@ def build_join():
     check = "".join(f"<li>{esc(c)}</li>" for c in JOIN_CHECKLIST)
     body = f'''
 <section class="wrap block page-top">
-{section_head("Join us", "MSc &amp; PhD by research", "I supervise MSc and PhD by research at the Tun Abdullah Ahmad Badawi Cancer Centre, Universiti Sains Malaysia, in radiotherapy, medical imaging and medical physics. Projects use experimental and clinical systems, with access to a clinical linac, CT and the oncology team.")}
+{section_head("Join us", "MSc &amp; PhD by research", "Hafiz supervises MSc and PhD by research at the Tun Abdullah Ahmad Badawi Cancer Centre, Universiti Sains Malaysia, in radiotherapy, medical imaging and medical physics. Projects use experimental and clinical systems, with access to a clinical linac, CT and the oncology team.")}
 <h2 class="h2">Research areas for new projects</h2>
 <div class="topics">{topics}</div>
 <div class="split mt">
-<div class="card"><h3>Before you apply, email me with</h3><ol class="steps">{check}</ol>
-<a class="btn" href="mailto:{SITE['email']}?subject=Postgraduate%20research%20enquiry">Email me</a></div>
+<div class="card"><h3>Before you apply, email Hafiz with</h3><ol class="steps">{check}</ol>
+<a class="btn" href="mailto:{SITE['email']}?subject=Postgraduate%20research%20enquiry">Email Hafiz</a></div>
 <div class="card"><h3>How it works</h3><ol class="steps"><li>We agree a project area and discuss funding.</li><li>You apply for the MSc or PhD by research programme at Universiti Sains Malaysia.</li><li>Once admitted, you join the group and start your project.</li></ol>
 <p class="small">See the <a href="{pre}people/">People</a> page for current students and graduates, and their thesis topics.</p></div>
 </div>

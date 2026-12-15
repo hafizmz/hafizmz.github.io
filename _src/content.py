@@ -36,7 +36,7 @@ COLLABORATORS = [
     "International Atomic Energy Agency (IAEA)", "Osaka University", "Universitas Indonesia", "Universiti Malaya", "Universiti Teknologi MARA (UiTM)",
 ]
 
-MAMP = "As President, I lead MAMP's 2026 strategic roadmap, which sets out to move the association for sustainability from individuals' efforts to working systems. Its three priorities are stronger governance with a digitised, sustainable secretariat; closer engagement with stakeholders, from a national expertise database to a path towards professional certification; and a more united community across public, private, academic and East Malaysian medical physicists."
+MAMP = "As President, Hafiz leads MAMP's 2026 strategic roadmap, which sets out to move the association for sustainability from individuals' efforts to working systems. Its three priorities are stronger governance with a digitised, sustainable secretariat; closer engagement with stakeholders, from a national expertise database to a path towards professional certification; and a more united community across public, private, academic and East Malaysian medical physicists."
 
 SERVICE = [
     ("Malaysian Association of Medical Physics", "President"),
@@ -55,7 +55,7 @@ PROJECTS = [
         "fig": "log",
         "alt": "Illustration: multileaf collimator leaves and a recorded machine trace being compared",
         "body": [
-            "Every digital linear accelerator records what it actually delivers: leaf positions, gantry angle and dose, many times a second. This work started with high-speed CMOS sensors for real-time VMAT verification during my PhD, and continues with methods that use the machine's log data to check treatments as they are delivered.",
+            "Every digital linear accelerator records what it actually delivers: leaf positions, gantry angle and dose, many times a second. This work started with high-speed CMOS sensors for real-time VMAT verification during Hafiz's PhD, and continues with methods that use the machine's log data to check treatments as they are delivered.",
             "We have validated log-data methods for patient-specific QA of IMRT and VMAT, characterised detector arrays against log data, and developed the SafeRT software for safe treatment delivery. Current PhD projects extend this to motion-adapted radiotherapy and phantom-less QA.",
         ],
         "papers": ["zin2013", "uwais2023", "chuah2025"],
@@ -101,7 +101,7 @@ PROJECTS = [
         "alt": "Illustration: a camera above a patient's chest measuring the surface, with a breathing trace",
         "body": [
             "In left-sided breast cancer, treating while the patient holds a deep breath moves the heart away from the radiation field. The breath-hold must be reproducible, and commercial surface-guidance systems are expensive for many centres.",
-            "We characterise time-of-flight (ToF) cameras and hybrid ToF–CMOS systems for monitoring deep inspiration breath-hold radiotherapy (DIBH-RT), and have taken the technique into clinical use. A USM transdisciplinary programme (RUTrans, 2024–2027), which I lead, now combines ToF–CMOS image guidance with AI-driven treatment planning to reduce radiation side effects in breast cancer.",
+            "We characterise time-of-flight (ToF) cameras and hybrid ToF–CMOS systems for monitoring deep inspiration breath-hold radiotherapy (DIBH-RT), and have taken the technique into clinical use. A USM transdisciplinary programme (RUTrans, 2024–2027), led by Hafiz, now combines ToF–CMOS image guidance with AI-driven treatment planning to reduce radiation side effects in breast cancer.",
         ],
         "papers": ["abubakar2020", "abubakar2023pesm", "abubakar2024rev", "abubakar2024vdibh"],
         "people": ["Nur Aqila Mazlan (PhD)", "Habib Saad (PhD)", "Auwal Abubakar (PhD, 2022)", "Lim Siew Yong (PhD, 2022)"],
