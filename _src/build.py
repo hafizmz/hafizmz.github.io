@@ -130,8 +130,7 @@ def sdg_badge(pre=""):
     return (f'<div class="sdg">'
             f'<img class="sdg-icon" src="{pre}assets/sdg-goal-03.png" alt="Sustainable Development Goal 3: Good health and well-being" width="96" height="96">'
             f'<div class="sdg-text"><img class="sdg-logo" src="{pre}assets/sdg-logo.png" alt="Sustainable Development Goals" width="240" height="44">'
-            f'<p>This research supports <a href="https://sdgs.un.org/goals/goal3">SDG 3, good health and well-being</a>, through safer, more precise and more accessible cancer radiotherapy.</p>'
-            f'<p class="sdg-note">The content of this website has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States.</p></div></div>')
+            f'<p>This research supports <a href="https://sdgs.un.org/goals/goal3">SDG 3, good health and well-being</a>, through safer, more precise and more accessible cancer radiotherapy.</p></div></div>')
 
 
 # ------------------------------------------------------------------ layout
