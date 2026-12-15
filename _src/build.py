@@ -122,7 +122,8 @@ def news_html(items, pre, root):
 
 def section_head(label, title, intro=""):
     i = f'<p class="lead">{intro}</p>' if intro else ""
-    return f'<header class="sec-head"><p class="eyebrow">{label}</p><h2>{title}</h2>{i}</header>'
+    e = f'<p class="eyebrow">{label}</p>' if label else ""
+    return f'<header class="sec-head">{e}<h2>{title}</h2>{i}</header>'
 
 
 def sdg_badge():
@@ -259,8 +260,8 @@ def build_about():
     path = "about/"
     pre, root = rel(path)
     bio = "".join(f"<p>{b}</p>" for b in BIO)
-    roles = "".join(f"<li>{r}</li>" for r in ROLES)
-    service = "".join(f"<tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a, b in SERVICE)
+    roles = "".join(f"<li>{r}</li>" for r in ROLES if "MAMP" not in r and "Editor-in-Chief" not in r)
+    service = "".join(f"<li><span class=\"ed-journal\">{a}</span><span class=\"ed-role\">{b}</span></li>" for a, b in SERVICE if b != "President")
     collab = "".join(f"<li>{esc(c)}</li>" for c in COLLABORATORS)
     body = f'''
 <section class="wrap block page-top">
@@ -271,11 +272,11 @@ def build_about():
 </div>
 </section>
 <section class="tint"><div class="wrap block">
-{section_head("Leadership & service", "Serving the profession")}
-<div class="split">
+{section_head("", "Serving the profession and scientific communities")}
 <div class="card"><p class="eyebrow">President · Malaysian Association of Medical Physics</p><h3>Leading MAMP with a strategic focus</h3><p>{MAMP}</p></div>
-<div><table class="table"><caption class="sr">Editorial and professional roles</caption><tbody>{service}</tbody></table>
-<p class="eyebrow mt">Visiting &amp; collaborating centres</p><ul class="collab collab-left">{collab}</ul></div>
+<div class="split mt">
+<div class="card"><h3>Editorial appointments</h3><ul class="plain centres editorial">{service}</ul></div>
+<div class="card"><h3>Visiting &amp; collaborating centres</h3><ul class="plain centres">{collab}</ul></div>
 </div>
 </div></section>
 <section class="wrap block" id="contact">
