@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Athens to Santorini through time</title>
+<meta name="description" content="An interactive map of the sea route from Athens and Piraeus to Santorini at different times. Pick a period to lower the sea to its Ice Age level, flood the ground behind Piraeus, slide an 1848 chart over a satellite image, explore Ottoman and Dutch maps, or follow a ferry crossing through videos and photos placed on its track, also as a 3D coast you can sail past. Deep blue full-screen map with a timeline, like a historical atlas or then-and-now viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07283f;--deep:#041b2c;--ink:#eef5f7;--soft:#a9c6d3;--line:#1d4a66;--red:#ff6b4f;--sand:#dcc99a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow:hidden}
+#app{height:100%;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(330px,390px)}
+#stage{position:relative;overflow:hidden;background:var(--deep);touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;white-space:nowrap;font-weight:500;font-size:14px;line-height:1;text-shadow:0 0 4px #021420,0 0 9px #021420,0 1px 2px #021420}
+.pin::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #04243a}
+.pin span{position:absolute;left:10px;top:-7px}
+.pin.left span{left:auto;right:10px}
+.pin.big{font:20px/1 Marcellus,serif}.pin.big::before{display:none}.pin.big span{left:0;transform:translateX(-50%)}
+.pin.hot::before{background:var(--red);width:12px;height:12px;left:-6px;top:-6px}
+.old .pin{text-shadow:none}.old .pin span{background:#07283fe8;padding:5px 7px;border-radius:4px;top:-12px}
+.old .pin::before{background:var(--red)}
+#swipe{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;background:none;border:0;padding:0}
+#swipe::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fff}
+#swipe::after{content:"";position:absolute;left:4px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%2307283f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 12l-6 6 6 6M22 12l6 6-6 6'/%3E%3C/svg%3E")}
+#track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#track path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 3px #021420)}#track .gap{stroke-dasharray:3 7;stroke-linecap:round}
+.pin.soft{opacity:.8;font-weight:400}.pin.soft::before{display:none}.pin.soft span{left:0;transform:translateX(-50%)}
+.pin.spot{padding:0;border:0;background:none;color:inherit;pointer-events:auto;cursor:pointer;width:0;height:0;z-index:1}
+.pin.spot::before{display:none}.pin.spot b{position:absolute;min-width:28px;height:28px;padding:0 6px;transform:translate(-50%,-50%);left:0;top:0;display:grid;place-items:center;border-radius:14px;background:var(--ink);color:#07283f;font:600 14px/1 Commissioner,sans-serif;text-shadow:none;box-shadow:0 0 0 2px #04243a}
+.pin.spot b::after{content:"";position:absolute;inset:-7px}.pin.spot span{left:19px}.pin.spot.left span{left:auto;right:19px}
+.pin.spot[aria-current=true]{z-index:2}.pin.spot[aria-current=true] b{background:var(--red)}
+figure{margin:0 0 14px}figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+#s3{position:absolute;inset:0;z-index:3;background:#cfe0ea;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#s3[hidden]{display:none}#s3:active{cursor:grabbing}#s3:focus-visible{outline-offset:-3px}
+#s3 .lab{position:absolute;inset:0;overflow:hidden;pointer-events:none}#s3 .lab>*{position:absolute;left:0;top:0;visibility:hidden}
+#s3 .n{white-space:nowrap;font-weight:600;font-size:14px;line-height:1;color:#fff;text-shadow:0 0 3px #0b2536,0 0 7px #0b2536,0 1px 2px #0b2536;margin-top:-22px}#s3 .n{translate:-50% 0}
+#s3 .k{pointer-events:auto;width:28px;height:28px;margin:-14px 0 0 -14px;padding:0;border:0;border-radius:14px;background:var(--ink);color:#07283f;font-weight:600;font-size:14px;box-shadow:0 0 0 2px #04243a}#s3 .k[aria-current=true]{background:var(--red)}
+#s3 .wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#041b2cd9;padding:10px 16px;border-radius:6px}#s3 .wait[hidden]{display:none}
+#view3,#sail,#zoom{z-index:4}
+#view3{position:absolute;left:12px;top:12px;background:#041b2cd9;border-radius:8px;padding:4px}#view3 button{border-color:transparent;min-height:44px;font-size:15px}
+#sail{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:#041b2cd9;border-radius:8px;padding:4px 12px 4px 4px}#view3[hidden],#sail[hidden]{display:none}
+#sail button{width:44px;height:44px;border:0;border-radius:6px;background:var(--red);color:#07283f;display:grid;place-items:center;flex:none}#sail svg{width:18px;height:18px;fill:currentColor}#sail input{flex:1}#sail output{font-weight:600;font-variant-numeric:tabular-nums}
+#show{height:min(46vh,400px);background:var(--deep);border-radius:6px;overflow:auto hidden;margin:12px 0 8px}
+#show video,#show img{display:block;width:100%;height:100%;object-fit:cover}#show img.wide{width:auto;max-width:none}
+.thumbs{display:flex;gap:6px;margin:0 0 12px}.thumbs button{flex:0 1 64px;height:52px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:none;position:relative}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}.thumbs button[aria-pressed=true]{border-color:var(--red)}
+.thumbs .v::after{content:"";position:absolute;left:50%;top:50%;margin:-8px 0 0 -5px;border:8px solid transparent;border-left:13px solid #fff;border-right:0;filter:drop-shadow(0 0 2px #000)}
+.step{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 0}.step div{flex:1}.step strong{display:block;font:400 22px/1.15 Marcellus,Georgia,serif}.step small{color:var(--soft);font-size:14px}
+.step button{width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:none;font-size:20px;flex:none}
+.side{position:absolute;bottom:14px;background:#041b2cd9;border-radius:4px;padding:5px 9px;font-size:14px;pointer-events:none}
+#sl{left:14px}#sr{right:14px}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+#zoom button{width:44px;height:44px;border:0;border-radius:6px;background:#041b2cd9;font-size:22px;line-height:1}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#load{z-index:5;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#041b2cd9;padding:10px 16px;border-radius:6px}
+#panel{overflow:auto;padding:22px 24px 30px;background:var(--bg)}
+h1{font:400 16px/1.3 Commissioner,sans-serif;color:var(--soft);margin:0 0 14px}
+#when{color:var(--red);font-weight:600;margin:0}
+h2{font:400 32px/1.08 Marcellus,Georgia,serif;margin:2px 0 12px;text-wrap:balance}
+#panel p{margin:0 0 12px}
+#panel h3{font:600 16px/1.3 Commissioner,sans-serif;margin:20px 0 8px}
+.note{color:var(--soft);font-size:14px}
+a{color:#9fdcf5}
+#tools{margin:0 0 16px}#tools:empty{display:none}
+.year{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;font:400 26px/1.25 Marcellus,Georgia,serif;margin:0 0 4px}.year small{font:500 14px/1.4 Commissioner,sans-serif;color:var(--soft)}
+#tools label{display:flex;justify-content:space-between;gap:10px;font-weight:500}
+#tools output{color:var(--sand);font-weight:600;text-align:right}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:none}
+.seg button[aria-pressed=true]{background:var(--ink);color:#07283f;border-color:var(--ink);font-weight:600}
+.bars{display:grid;gap:6px;margin:0 0 12px;font-size:14px}
+.bars div{display:grid;grid-template-columns:9.5em 1fr;gap:10px;align-items:center}
+.bars i{display:block;font-style:normal;background:#1c6d94;padding:3px 7px;border-radius:0 3px 3px 0;white-space:nowrap}
+dl{display:grid;grid-template-columns:7.9em 1fr;gap:6px 12px;margin:0 0 12px;font-size:15px}dt{color:var(--sand);font-weight:600}dd{margin:0}
+#rail{grid-column:1/-1;display:flex;overflow-x:auto;background:var(--deep);scroll-snap-type:x proximity}
+#rail button{flex:1 0 auto;min-width:118px;min-height:64px;padding:9px 14px;border:0;background:none;text-align:left;border-top:4px solid var(--line);scroll-snap-align:center;line-height:1.25}
+#rail b{display:block;font:400 18px/1.2 Marcellus,serif}#rail small{font-size:13px;color:var(--soft)}
+#rail button[aria-current=true]{border-top-color:var(--red);background:var(--bg)}
+@media(max-width:760px){#app{grid-template:minmax(0,54%) auto minmax(0,1fr)/minmax(0,1fr)}#rail{order:2;grid-column:auto}#stage{order:1}#panel{order:3;padding:16px 16px 28px}h1{display:none}h2{font-size:27px}.pin{font-size:13px}#rail button{min-width:104px;min-height:56px;padding:6px 12px}}
+</style></head><body>
+<div id="app">
+<div id="stage" tabindex="0" role="application" aria-label="Map. Drag to move, scroll or pinch to zoom, arrow keys and plus or minus also work.">
+<canvas id="c"></canvas><svg id="track" aria-hidden="true"></svg><div id="labels"></div>
+<button id="swipe" aria-label="Slide between the old chart and today. Use the left and right arrow keys." hidden></button>
+<div class="side" id="sl" hidden></div><div class="side" id="sr" hidden></div>
+<div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
+<div id="view3" hidden></div>
+<div id="sail" hidden><button id="play" aria-label="Sail the route"></button><input type="range" id="along" min="0" max="11" step="0.01" value="0" aria-label="Where you are on the route"><output id="clock"></output></div>
+<div id="load" role="status">Loading the map</div></div>
+<aside id="panel"><h1>Athens to Santorini through time</h1><p id="when"></p><h2 id="title"></h2><div id="tools"></div><div id="text"></div></aside>
+<nav id="rail" aria-label="Periods"></nav>
+</div>
+<script>
+{
+// ---------- sea level to date: [metres below today, calendar years before 1950] ----------
+// 125-7 m: stages of the rise in Lambeck 2014, kept inside the Aegean range in Lambeck 1996. 5 m and less: Cyclades stands in Kolaiti and Mourtzas 2023.
+const seaOut=v=>v?v+' m below today':'Same as today';
+const SEA=[[125,21000],[120,20000],[115,16500],[95,15000],[75,14000],[55,12500],[50,11500],[13,8200],[7,7000],[5,6250]];
+const STANDS=[[5,'4300 to 2000 BC'],[4,'About 2000 BC'],[3.5,'2000 to 30 BC'],[3,'About 30 BC'],[2.5,'30 BC to AD 1200'],[2,'About AD 1200'],[1.5,'AD 1200s to 1500s'],[1,'AD 1500s to 1800s'],[.5,'About AD 1900'],[0,'Today']];
+function seaYear(v){if(v<=5)return[STANDS.find(s=>v>=s[0])[1],''];
+ const i=SEA.findIndex(s=>v>=s[0]),b=SEA[i],a=SEA[i-1]||b,bp=a===b?b[1]:b[1]+(a[1]-b[1])*(v-b[0])/(a[0]-b[0]);
+ const f=n=>(Math.round(n/100)*100).toLocaleString('en');return['About '+f(bp-1950)+' BC',f(bp)+' years ago']}
+// ---------- places (longitude, latitude) ----------
+const LL={Athens:[23.728,37.972],Piraeus:[23.64,37.94],'Cape Sounion':[24.025,37.655],Makronisos:[24.12,37.70],Kea:[24.34,37.62],Kythnos:[24.42,37.39],Serifos:[24.49,37.16],Sifnos:[24.70,36.97],Milos:[24.43,36.69],Andros:[24.85,37.85],Tinos:[25.15,37.60],Mykonos:[25.37,37.45],Syros:[24.91,37.43],Paros:[25.20,37.06],Naxos:[25.50,37.06],Ios:[25.31,36.72],Santorini:[25.43,36.40],Aegina:[23.50,37.73],Delos:[25.27,37.395]};
+const V={ // each view: picture, and the box of the world it covers
+ route:{img:'route',box:[23.4,36.25,25.7,38.1],asp:2400/2423},
+ santorini:{img:'santorini',box:[25.30,36.32,25.50,36.49],asp:2300/2429},
+ piraeus:{img:'piraeus',box:[23.54,37.90,23.75,38.02],asp:2300/1667},
+ pcyc:{img:'piri-cyclades',asp:1500/2150,old:1},psan:{img:'piri-santorini',asp:1200/1774,old:1},path:{img:'piri-athens',asp:1400/1957,old:1},
+ blaeu:{img:'blaeu-1665',asp:2400/1902,old:1}};
+const EXT={'plan-1886':'webp','route-depth':'png','piraeus-height':'png'};
+const merc=p=>Math.log(Math.tan(Math.PI/4+p*Math.PI/360));
+const uv=(v,[x,y])=>{const b=V[v].box;return[(x-b[0])/(b[2]-b[0]),(merc(b[3])-merc(y))/(merc(b[3])-merc(b[1]))]};
+const R=(names,cls='')=>names.map(n=>({t:n,p:uv('route',LL[n]),c:(cls+(/Sounion|Makronisos/.test(n)?' left':'')).trim()}));
+const S=(t,x,y,c='')=>({t,p:uv('santorini',[x,y]),c});
+const Pp=(t,x,y,c='')=>({t,p:uv('piraeus',[x,y]),c});
+const O=(t,x,y,c='')=>({t,p:[x,y],c});
+const shot=(f,t,n)=>`<figure><img src="media/${f}.jpg" alt="" loading="lazy"><figcaption>${t} <a href="#crossing-${n}">See it on the crossing</a></figcaption></figure>`;
+const src=(t,u)=>`<a href="${u}">${t}</a>`;
+const ISL=['Athens','Cape Sounion','Kea','Kythnos','Serifos','Sifnos','Milos','Andros','Tinos','Mykonos','Syros','Paros','Naxos','Ios','Santorini'];
+
+// ---------- footage: add {place:'Kea', src:'media/kea.jpg', caption:'...'} ----------
+// The crossing: each spot is where the phone's own GPS says the pictures were taken.
+// f = files in media/ (number = video with a .jpg still, pNNNN = photo), then = a related period
+const SPOTS=[
+{t:'Leaving Piraeus',at:672,look:[23.661,37.937],fov:40,time:'11:09 to 11:15',ll:[23.6150,37.8984],v:'route',f:['6086','6087','p6090','6095','p6083'],say:'The ship heads south with Athens spread along the shore behind it. The close-up photo looks like Kastella, the hill that was part of the old Piraeus island.',then:['piraeus-island','See Piraeus as an island']},
+{t:'Saronic Gulf',at:715,look:[23.85,37.83],fov:38,time:'11:54',ll:[23.7382,37.6538],v:'route',f:['6100','p6101'],say:'Open water off the Attica coast, with bright cliffs under the clouds.'},
+{t:'Patroklos islet',at:741,look:[23.951,37.652],fov:40,time:'12:21',ll:[23.9407,37.6157],v:'route',f:['6108'],c:'left',say:'By position, the bare rocky island is Patroklos, just off the Attica shore.',then:['ice-age','Lower the sea and see it join the mainland']},
+{t:'Temple of Poseidon',at:752,look:[24.0247,37.6502],fov:22,time:'12:32 to 12:34',ll:[24.0216,37.6032],v:'route',f:['6115','6116','6119'],say:'The white columns stand on the red cliff of Cape Sounion. The temple dates from the mid 400s BC, when the sea around the Cyclades was still about 3.6 m lower. The striped chimneys in the last clip look like the Lavrio power station.'},
+{t:'Between Makronisos and Kea',at:770,look:[24.12,37.7],fov:55,time:'12:50',ll:[24.1501,37.5708],v:'route',f:['6130','p6129'],say:'A cargo ship crosses the strait in the wind, with dark hills behind.',then:['ice-age','See this strait in the Ice Age']},
+{t:'Past Kythnos and Serifos',at:861,look:[24.49,37.16],fov:38,time:'14:08 to 14:21',ll:[24.4258,37.0628],v:'route',f:['6143','6140'],say:'Sun and showers in the western Cyclades. These islands stayed separate even when the sea was 120 m lower.',then:['ice-age','See them in the Ice Age']},
+{t:'Folegandros astern',at:978,look:[24.92,36.625],fov:28,time:'16:18',ll:[25.0107,36.5243],v:'route',f:['6147'],c:'left',say:'The island behind the wake is Folegandros, going by the ship’s position and course.'},
+{t:'Approaching the caldera',at:1024,look:[25.342,36.43],fov:50,time:'17:04',ll:[25.3224,36.3780],v:'santorini',f:['6151','p6150'],say:'The ship comes in from the southwest. The bay ahead is the hole left by eruptions, and its rim still stands as Therasia and Santorini.',then:['eruption','See how the bay was made']},
+{t:'Aspronisi',at:1025.6,look:[25.3480,36.3835],fov:40,time:'17:05',ll:[25.3310,36.3741],v:'santorini',f:['6152'],say:'Its name means white island. Dark lava lies under a thick pale layer of ash and pumice, laid down by the Bronze Age eruption.',then:['eruption','Go to the eruption']},
+{t:'Nea Kameni and Fira',at:1034.3,look:[25.415,36.412],fov:55,time:'17:14 to 17:17',ll:[25.3994,36.3832],v:'santorini',f:['p6167','6154','p6161'],say:'The dark, jagged land is Nea Kameni, lava that came up out of the sea after 1707. Beyond it, white towns line the rim of a far older volcano.',then:['graves-1848','Slide the 1848 chart over it']},
+{t:'The caldera wall',at:1036.3,look:[25.437,36.405],fov:60,time:'17:16',ll:[25.4142,36.3864],v:'santorini',f:['p6163','p6164'],say:'Each band in the cliff is a layer from an earlier eruption. The pale cap on top looks like the ash and pumice of the Bronze Age one. Scroll the panorama sideways.',then:['eruption','Go to the eruption']},
+{t:'Athinios port',at:1039.8,look:[25.4315,36.3875],fov:60,time:'17:18 to 17:19',ll:[25.4285,36.3871],v:'santorini',f:['6171','6172'],say:'The ferry turns in under the cliff and ties up at Athinios, a small shelf of flat ground below the rim.'}];
+// every GPS point from the videos and photos: longitude, latitude, minutes after midnight. A last 1 marks my estimate, not a recorded point
+const TRACK=[[23.6215,37.9243,669.3],[23.614,37.9079,670.4],[23.6147,37.9021,671.3],[23.615,37.8984,672],[23.6171,37.8783,675],[23.6177,37.8726,675.8],[23.721,37.6581,712.6],[23.7324,37.6548,714.2],[23.7538,37.6515,716.9],[23.9407,37.6157,741.4],[23.9704,37.6113,745.3],[24.0006,37.6066,749.3],[24.0216,37.6032,752],[24.043,37.5995,754.9],[24.0489,37.5985,755.6],[24.1414,37.5794,768.2],[24.15,37.5709,770],[24.1518,37.5674,770.6],[24.3765,37.1313,848.5],[24.4258,37.0628,861.7],[24.86,36.565,960,1],[25.0107,36.5243,978.4],[25.3224,36.378,1024.3],[25.331,36.3741,1025.6],[25.3994,36.3832,1034.3],[25.4094,36.3854,1035.6],[25.4175,36.3871,1036.8],[25.4267,36.3876,1038.5],[25.4285,36.3871,1039.9]];
+
+const STOPS=[
+{id:'ice-age',rail:['20,000 years ago','Lower sea'],when:'From the last Ice Age to today',title:'The islands were hills on a plain',view:'route',pins:R(ISL),
+ tool:{k:'sea',max:125,v:120,label:'Sea level',step:.5,year:seaYear,out:seaOut},
+ html:`<p>At the height of the last Ice Age the sea stood roughly 120 m lower. Drag the slider to bring the water back and move forward in time.</p>
+ <p>Andros, Tinos, Mykonos, Syros, Paros, Naxos and Ios become one island of at least 6,800 km² on this map. Kea, Kythnos, Serifos and Sifnos, on the western side of the crossing, stay separate, and so does Santorini.</p>
+ <h3>The last few metres</h3><p>Harbour walls and beach rock show how much lower the sea still was in the Cyclades:</p>
+ <div class="bars">${[['4300 to 2000 BC',5],['2000 to 30 BC',3.6],['Early Roman',2.4],['1207 to 1566',1.5],['1500s to 1800s',.9]].map(b=>`<div>${b[0]}<i style="width:${Math.max(24,b[1]*20)}%">${b[1].toFixed(1)} m</i></div>`).join('')}</div>
+ <p class="note">The years are estimates. For each sea level the slider shows roughly when the rising sea passed it, and dates before 4300 BC could be off by a thousand years or more. They follow a curve made for this map, drawn through the published stages of the worldwide rise and checked against Aegean estimates. From 4300 BC on they follow the Cyclades evidence above.</p>
+ <p class="note">The map is approximate too. This lowers the sea on today’s seabed, so it leaves out land that has since sunk or risen, and mud laid down later. Santorini has also been rebuilt by eruptions. The areas and joins were measured on this map. Sources: ${src('EMODnet seabed depths','https://emodnet.ec.europa.eu/en/bathymetry')}, ${src('Lambeck 2014','https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469')} (134 m lower worldwide 21,000 years ago), ${src('Lambeck 1996 on the Aegean','https://www.cambridge.org/core/journals/antiquity/article/sealevel-change-and-shoreline-evolution-in-aegean-greece-since-upper-palaeolithic-time/CBB0E870C8C9D9A0224F7CACF5CCF7E3')}, ${src('Kolaiti and Mourtzas 2023','https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/GreeceIslands/Delos-Kolaiti&Mourtzas2023.pdf')}.</p>`},
+{id:'piraeus-island',rail:['4850 BC','Piraeus island'],when:'About 4850 to 3450 BC',title:'Piraeus really was an island',view:'piraeus',cam:[.47,.62,2.1],
+ pins:[Pp('Piraeus',23.638,37.937,'big'),Pp('Phaleron Bay',23.668,37.932),Pp('Athens, Acropolis',23.7257,37.9715,'left')],
+ tool:{k:'flood',max:15,v:10,label:'Tint ground lower than',out:v=>v+' m'},
+ html:`<p>The Greek geographer Strabo wrote that Piraeus had once been an island. In 2011 geologists drilled ten cores behind the port and found sea mud: he was right.</p>
+ <p>The blue tint marks ground that is still low today. At about 10 m it nearly cuts the port off from Athens again.</p>
+ <dl><dt>4850–3450 BC</dt><dd>An island in a wide, shallow bay</dd><dt>2850–1550 BC</dt><dd>A lagoon in between, closed off by beaches</dd><dt>By 500s BC</dt><dd>Probably joined to the mainland; the exact date is uncertain</dd><dt>461–445 BC</dt><dd>Athens builds the Long Walls past the marshy ground to its port</dd></dl>
+ <p class="note">The tint is today’s height, including rooftops, and not a map of the old shoreline. Source: ${src('Goiran and others 2011','https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/GreeceContinental/Piraeus-Goiran2011.pdf')}.</p>`},
+{id:'eruption',rail:['1610 BC','The eruption'],when:'About 1610 BC, give or take decades',title:'Santorini loses its middle',view:'santorini',
+ pins:[S('Caldera',25.375,36.436,'big'),S('Northwest strait',25.362,36.468),S('Akrotiri',25.4035,36.3515),S('Oia',25.376,36.4625),S('Fira',25.4315,36.417),S('Therasia',25.342,36.435,'left'),S('Not here yet',25.396,36.404,'hot')],
+ html:`<p>The Bronze Age eruption threw out an estimated 30 to 80 km³ of magma and buried the town at Akrotiri. The ground fell in by hundreds of metres.</p>
+ ${shot('6152','Aspronisi from the ferry: dark rock under a thick pale layer.',9)}
+ <p>The island was not a full cone before that. An older, shallower basin with a lagoon already lay in the north, from an eruption about 18,000 years earlier.</p>
+ <p>When it was over, the sea broke in from the northwest and cut a channel 3 km long and 1 km wide. The modelled flood filled the basin in under two days.</p>
+ <p class="note">This is the island today. The older shape is not drawn, because studies reconstruct it differently. Sources: ${src('Nomikou and others 2016','https://pmc.ncbi.nlm.nih.gov/articles/PMC5105177')}, ${src('Smithsonian volcano record','https://volcano.si.edu/volcano.cfm?vn=212040')}.</p>`},
+{id:'piri-reis',rail:['1525','Piri Reis'],when:'1525, in a copy from the 1600s',title:'An Ottoman admiral’s sea guide',view:'pcyc',
+ tabs:[['pcyc','Cyclades'],['path','Athens'],['psan','Santorini']],
+ pinsBy:{pcyc:[O('Makronisos',.345,.2),O('Kea',.43,.21),O('Andros',.555,.075),O('Tinos',.62,.155),O('Syros',.55,.235),O('Mykonos',.71,.225),O('Kythnos',.45,.33),O('Paros',.685,.365),O('Naxos',.79,.365),O('Milos',.525,.495),O('Ios',.745,.485),O('Santorini',.768,.59),O('Crete',.62,.86)],
+  path:[O('Athens',.825,.39),O('Piraeus',.715,.385),O('Salamis',.67,.285),O('Aegina',.4,.445),O('Cape Sounion',.6,.86),O('Towards Corinth',.62,.062)],
+  psan:[O('Santorini',.25,.45),O('Skaros fort',.31,.53),O('Therasia',.585,.64),O('Kameni',.355,.665),O('Aspronisi',.54,.475),O('Christiana islets',.77,.185),O('Northern castle',.17,.8)]},
+ textBy:{pcyc:'<p>North is at the top. Most islands sit close to their true places, although each coast is drawn with scalloped bays instead of a measured line.</p>',path:'<p>The sheet is turned, with Corinth at the top and Cape Sounion at the bottom. Athens is the castle on the right, with the round harbour of Piraeus beside it.</p>',psan:'<p>South is at the top, so the island looks upside down. By the compass is one small islet in the bay, where three stood by 1848. That fits the date: the next two were born in 1570 and 1707.</p>'},
+ html:`<p>Piri Reis wrote the Book on Navigation for Sultan Süleyman. It gave captains a chart for each coast, with safe harbours and rocks.</p>`,
+ after:`<p class="note">The shapes show how sailors remembered a coast. Differences from today are mostly the mapmaker’s, not the land’s. The place labels are this map’s reading. Walters Art Museum W.658, folios 129b, 121a and 354a. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries, ${src('CC BY-NC-SA 3.0','https://creativecommons.org/licenses/by-nc-sa/3.0/')}.</p>`},
+{id:'blaeu',rail:['1665','Dutch atlas'],when:'1665, Amsterdam',title:'The map that drew Santorini twice',view:'blaeu',
+ pins:[O('“Thera”: a ghost island',.075,.462,'hot'),O('Santorini',.325,.712,'hot'),O('Delos, far too big',.275,.215),O('Andros',.19,.15),O('Kea',.125,.3),O('Naxos',.345,.43),O('Paros',.272,.435),O('Milos',.135,.59),O('Ios',.325,.597),O('Amorgos',.405,.525)],
+ compare:R(['Andros','Kea','Naxos','Paros','Milos','Ios','Delos','Santorini']),
+ html:`<p>Joan Blaeu’s atlas is more beautiful than accurate. Thera is the ancient name of Santorini, but here it is a separate pink island near Sifnos, while “Therasia, today Santorini” sits further south.</p>
+ <p>Delos, sacred to Apollo and only a few kilometres long, is drawn larger than Mykonos. The mapmaker was fitting ancient books onto the sea.</p>`,
+ after:`<p class="note">These are errors on paper; no island moved. Map by Johann Lauremberg. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries, ${src('CC BY-NC-SA 3.0','https://creativecommons.org/licenses/by-nc-sa/3.0/')}.</p>`},
+{id:'graves-1848',rail:['1848','New land'],when:'1848 against 2026',title:'The volcano has grown four times larger',view:'santorini',cam:[.468,.5,2.6],
+ over:{img:'chart-1848',box:[.05826,.00288,.97826,1.0457]},sides:['1848 chart','Satellite, 2026'],pins:[S('Nea Kameni',25.399,36.4025),S('Palea Kameni',25.3815,36.3965,'left')],
+ html:`<p>Captain Thomas Graves of the Royal Navy measured the island with real survey instruments, and his chart fits the satellite image. So this change is real: drag the line across the bay.</p>
+ <p>In 1848 Nea and Mikri Kameni were two separate islets, together about 0.9 km². Lava has since joined them into one island of about 3.4 km².</p>
+ ${shot('p6167','Nea Kameni from the ferry on 26 December 2026: black lava, with a white town on the rim behind.',10)}
+ <h3>How the bay filled</h3>
+ <dl><dt>197 BC</dt><dd>Hiera rises from the sea</dd><dt>AD 46–47</dt><dd>Thia, now Palea Kameni</dd><dt>1570–73</dt><dd>Mikri Kameni</dd><dt>1707–11</dt><dd>Nea Kameni</dd><dt>1866–70</dt><dd>A large new lava field to the south</dd><dt>1925–26</dt><dd>Lava joins the islets</dd><dt>1950</dt><dd>The last eruption so far</dd></dl>
+ <p class="note">The chart was matched at eleven capes and islets, which agree to about 50 to 170 m. Areas were measured on this map. Chart: published with ${src('Leycester 1850','https://archive.org/details/jstor-1798015')}, Royal Geographical Society. Dates: ${src('Smithsonian','https://volcano.si.edu/volcano.cfm?vn=212040')}. Satellite: Copernicus Sentinel-2.</p>`},
+{id:'piraeus-1886',rail:['1886','Port plan'],when:'1886 against 2026',title:'Piraeus before the ferries',view:'piraeus',cam:[.462,.652,6],
+ over:{img:'plan-1886',box:[.389565,.572286,.535652,.732454]},sides:['1886 plan','Satellite, 2026'],pins:[],
+ html:`<p>French engineers drew this plan when Piraeus was still a small town around its harbour, with open hills behind it. Slide across to see the same basin with today’s quays and city.</p>
+ <p>The sea’s edge is now almost all concrete. The square inner basin and the round harbour to the southeast are still easy to recognise.</p>
+ <p>The names have moved too: the plan calls the inner basin “Port de Zéa”, but Zea today is the round marina.</p>
+ <p class="note">The plan is turned so north is up and matched at four points, so expect errors of some tens of metres. Atlas des ports étrangers. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries, ${src('CC BY-NC-SA 3.0','https://creativecommons.org/licenses/by-nc-sa/3.0/')}.</p>`},
+{id:'crossing',rail:['2026','The crossing'],when:'26 December 2026, 11:09 to 17:19',title:'Piraeus to Santorini by sea',view:'route',
+ tabs:[['route','The crossing'],['santorini','Into Santorini'],['3d','In 3D']],spots:1,
+ pinsBy:{route:[...SPOTS.map((q,i)=>({...q,i})).filter(q=>q.v==='route').map(q=>({t:q.t,p:uv('route',q.ll),c:'spot '+(q.c||''),i:q.i})),{t:'Into Santorini',p:uv('route',[25.40,36.40]),c:'spot left',i:7,n:'8–12'},...R(['Athens','Andros','Kea','Kythnos','Serifos','Sifnos','Milos','Paros','Naxos','Ios'],'soft')],
+  santorini:[...SPOTS.map((q,i)=>({...q,i})).filter(q=>q.v==='santorini').map(q=>({t:q.t,p:uv('santorini',q.ll),c:'spot '+(q.c||''),i:q.i})),S('Nea Kameni',25.396,36.404,'soft'),S('Aspronisi',25.3480,36.3835,'soft'),S('Fira',25.4315,36.417,'soft'),S('Oia',25.376,36.4625,'soft'),S('Therasia',25.342,36.435,'soft left'),S('Akrotiri',25.4035,36.3515,'soft')]},
+ html:`<p class="note">Times and positions come from the phone that filmed it. The solid line joins them; the dashed parts are long gaps with nothing recorded, so the route there is a guess. Place names come from the position and what is in view. Videos play without sound. Satellite: contains modified Copernicus Sentinel data 2025–2026. Sea colour from EMODnet depths.</p>`}
+];
+
+// ---------- drawing ----------
+const $=i=>document.getElementById(i),stage=$('stage'),cv=$('c');
+const gl=cv.getContext('webgl',{antialias:false});
+const vs='attribute vec2 a;varying vec2 q;void main(){q=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
+const fs=`precision highp float;varying vec2 q;uniform vec2 res,cen;uniform float px,asp,mode,level,split,time;uniform vec4 box;uniform sampler2D base,alt,data;
+void main(){vec2 s=vec2(q.x,1.-q.y)*res;vec2 u=cen+(s-res*.5)*vec2(px,px*asp);
+ vec3 bg=vec3(.016,.106,.173);
+ if(u.x<0.||u.y<0.||u.x>1.||u.y>1.){gl_FragColor=vec4(bg,1.);return;}
+ vec3 c=texture2D(base,u).rgb;
+ if(mode>.5&&mode<1.5){float d=texture2D(data,u).r*140.;float e=smoothstep(-1.6,1.6,level-d)*step(.5,level);
+  vec3 dry=texture2D(alt,u).rgb;c=mix(c,dry,e);float w=(1.-smoothstep(0.,5.,abs(d-level)))*step(.5,level)*step(.3,d);c+=vec3(.10,.17,.17)*w*(1.-e*.7);}
+ else if(mode>1.5&&mode<2.5){float h=texture2D(data,u).r*25.5;float lum=max(c.r,max(c.g,c.b));float e=smoothstep(.6,-.6,h-level)*smoothstep(.12,.22,lum);
+  c=mix(c,vec3(.05,.42,.62)+c*.22,e*.78);}
+ else if(mode>2.5&&q.x*res.x<split){vec2 o=(u-box.xy)/(box.zw-box.xy);if(o.x>0.&&o.y>0.&&o.x<1.&&o.y<1.){vec4 t=texture2D(alt,o);c=mix(c*.45,t.rgb,t.a);}else c*=.45;}
+ gl_FragColor=vec4(c,1.);}`;
+let prog,U={};
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+ prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(prog,0,'a');gl.linkProgram(prog);gl.useProgram(prog);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ for(const n of['res','cen','px','asp','mode','level','split','box','base','alt','data'])U[n]=gl.getUniformLocation(prog,n);
+ gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)}
+const tex={};
+const load=n=>tex[n]??=new Promise((ok,no)=>{const i=new Image;i.onload=()=>{if(!gl)return ok(i);const t=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);ok(t)};i.onerror=()=>{delete tex[n];no(new Error(n))};i.src=`img/${n}.${EXT[n]||'jpg'}`});
+let stop,view,cam={x:.5,y:.5,z:1},level=0,split=.5,T=null,pins=[],turn=0,pend=0;
+const size=()=>[stage.clientWidth,stage.clientHeight];
+// pixels per full image width at zoom 1: old maps fit whole, others fill the stage
+const unit=()=>{const[w,h]=size(),a=V[view].asp;return V[view].old?Math.min(w,h*a):Math.max(w,h*a)*(view==='route'||view==='santorini'&&!stop.over?Math.min(1,Math.max(.62,h*a/w)):1)};
+const clamp=()=>{const[w,h]=size(),k=unit()*cam.z,a=V[view].asp,f=(c,half)=>half>=.5?.5:Math.min(1-half,Math.max(half,c));cam.x=f(cam.x,w/2/k);cam.y=f(cam.y,h/2/(k/a))};
+const draw=()=>{pend=0;const[w,h]=size();if(!w||!h||!view)return;const r=Math.min(devicePixelRatio||1,2);clamp();
+ const k=unit()*cam.z,a=V[view].asp;
+ if(gl&&T){if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  gl.viewport(0,0,cv.width,cv.height);const m=T.data?(view==='route'?1:2):T.over?3:0;
+  gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.cen,cam.x,cam.y);gl.uniform1f(U.px,1/(k*r));gl.uniform1f(U.asp,a);gl.uniform1f(U.mode,m);gl.uniform1f(U.level,level);gl.uniform1f(U.split,split*cv.width);gl.uniform4fv(U.box,T.over||[0,0,1,1]);
+  [[T.base,'base'],[T.alt||T.base,'alt'],[T.data||T.base,'data']].forEach(([t,n],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(U[n],i)});gl.drawArrays(gl.TRIANGLES,0,3)}
+ else if(T){Object.assign(T.base.style,{position:'absolute',left:w/2-cam.x*k+'px',top:h/2-cam.y*k/a+'px',width:k+'px'})}
+ // labels, skipping any that would collide
+ const used=[],dots=pins.filter(p=>p.i!=null).map(p=>{const x=w/2+(p.p[0]-cam.x)*k,y=h/2+(p.p[1]-cam.y)*k/a,n=p.n?22:15;return[x-n,y-15,x+n,y+15,p]});
+ for(const p of [...pins].sort((a,b)=>(b.i===spotOn)-(a.i===spotOn))){const x=w/2+(p.p[0]-cam.x)*k,y=h/2+(p.p[1]-cam.y)*k/a,big=p.c==='big',L=p.c.includes('left'),tw=p.w,sp=p.i!=null,mid=big||p.c.includes('soft'),o=sp?21:12,b=[L&&!mid?x-tw-o:mid?x-tw/2:x-(sp?15:6),y-(sp?15:11),L&&!mid?x+(sp?15:6):mid?x+tw/2:x+tw+o,y+(sp?15:11)];
+  const hide=x<4||x>w-4||y<8||y>h-8||[...used,...dots].some(q=>q[4]!==p&&b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);if(!hide)used.push(b);p.el.style.transform=`translate(${x}px,${y}px)`;if(p.i==null)p.el.style.visibility=hide?'hidden':'';else{p.el.lastChild.style.visibility=hide?'hidden':'';p.el.style.visibility=x<-20||x>w+20||y<-20||y>h+20?'hidden':''}}
+ let d='',g='';if(stop.spots)TRACK.forEach((q,i)=>{const e=TRACK[i-1];if(!e)return;const f=([X,Y])=>{const u=uv(view,[X,Y]);return(w/2+(u[0]-cam.x)*k).toFixed(1)+' '+(h/2+(u[1]-cam.y)*k/a).toFixed(1)},l='M'+f(e)+'L'+f(q);if(GAPS.has(i))g+=l;else d+=l});
+ $('track').innerHTML=d||g?`<path d="${d}"/><path class="gap" d="${g}"/>`:''
+ $('swipe').style.left=split*100+'%'};
+const GAPS=new Set([6,9,18,20,21,22]); // long stretches with nothing recorded
+const paint=()=>{if(!in3d)pend||=requestAnimationFrame(draw)};
+const setPins=l=>{const order={hot:0,big:0,'soft':2,'soft left':2};$('labels').replaceChildren();$('labels').className=V[view].old||T?.over?'old':'';pins=[...l].sort((a,b)=>(order[a.c]??1)-(order[b.c]??1));for(const p of pins){const spot=p.i!=null;p.el=document.createElement(spot?'button':'div');p.el.className='pin '+p.c;const s=document.createElement('span');s.textContent=p.t;
+ if(spot){const b=document.createElement('b');b.textContent=p.n||p.i+1;p.el.append(b);p.el.setAttribute('aria-label',(p.n||p.i+1)+', '+p.t);p.el.setAttribute('aria-current',p.i===spotOn&&!p.n);p.el.onclick=()=>pick(p.i)}
+ p.el.append(s);$('labels').append(p.el);p.w=s.offsetWidth}};
+async function show(v,list,c){const me=++turn;view=v;T=null;cam=c?{x:c[0],y:c[1],z:c[2]}:{x:.5,y:.5,z:1};
+ if(c&&size()[0]<500)cam.z*=.9;
+ const over=stop.over&&v===stop.view?stop.over:null,data=stop.tool&&v===stop.view?(v==='route'?'route-depth':'piraeus-height'):null;
+ $('load').hidden=false;$('load').textContent='Loading the map';$('swipe').hidden=$('sl').hidden=$('sr').hidden=!over;
+ if(over){$('sl').textContent='◀ '+stop.sides[0];$('sr').textContent=stop.sides[1]+' ▶'}
+ try{const[base,alt,d]=await Promise.all([load(V[v].img),over?load(over.img):data==='route-depth'?load('route-dry'):null,data?load(data):null]);
+  if(me!==turn)return;if(!gl){stage.querySelectorAll('img').forEach(i=>i.remove());stage.prepend(base)}
+  T={base,alt,data:d,over:over&&over.box};setPins(list);$('load').hidden=true;paint()}
+ catch(e){if(me===turn)$('load').textContent='This map did not load. Pick the period again to retry.'}}
+const seg=(items,on,fn)=>{const d=document.createElement('div');d.className='seg';items.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',k===on);b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(k)};d.append(b)});return d};
+function slider(t,tl,done){level=t.v;const l=document.createElement('label'),o=document.createElement('output'),r=document.createElement('input');r.type='range';r.id='range-'+t.k;r.min=0;r.max=t.max;r.step=t.step||1;r.value=t.v;if(t.k==='sea')r.style.direction='rtl';l.htmlFor=r.id;l.append(t.label,o);const y=document.createElement('div');y.className='year';
+  const say=()=>{o.textContent=t.out(level);if(t.year){const[a,b]=t.year(level),e=document.createElement('small');e.textContent=b;y.replaceChildren(a,e);r.setAttribute('aria-valuetext',[a,b,t.out(level)].filter(Boolean).join(', '))}};
+  say();r.oninput=()=>{level=+r.value;say();done()};if(t.year)tl.append(y);tl.append(l,r)}
+// ---------- your videos and photos ----------
+let spotOn=0,at0=0;
+const vid=f=>f[0]!=='p',calm=matchMedia('(prefers-reduced-motion:reduce)');
+let S3=null,in3d=false,lib=null;
+const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
+const ICON={play:'<svg viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z"/></svg>',stop:'<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>'};
+const NOTE3=`<p class="note">The 3D coast is built from satellite height data, seabed depths and the satellite picture, at true scale. It is not built from the videos. Heights are about 30 m apart on the ground, so cliffs look softer than in life, and there are no buildings. The dark bands on Santorini’s cliffs are a tint added by hand, after the photos. A lower sea uses today’s seabed, so it is approximate. Heights: ${src('Terrain Tiles','https://registry.opendata.aws/terrain-tiles/')}, from SRTM and other sources. Depths: ${src('EMODnet','https://emodnet.ec.europa.eu/en/bathymetry')}.</p>`;
+function leave3d(){in3d=false;$('labels').hidden=false;$('view3').hidden=$('sail').hidden=true;S3?.close()}
+async function enter3d(i){in3d=true;$('labels').hidden=true;const me=++turn;$('load').hidden=true;$('swipe').hidden=$('sl').hidden=$('sr').hidden=true;$('view3').hidden=$('sail').hidden=false;
+ if(!S3){$('load').hidden=false;$('load').textContent='Loading the 3D coast';
+  try{lib||=script('3d/three.min.js').then(()=>script('3d/sea3d.js'));await lib;
+   S3||=Sea3D({stage,track:TRACK,spots:SPOTS.map(q=>({t:q.at,look:q.look,fov:q.fov})),onSpot:k=>{if(k!==spotOn)card(k)},onTime:(u,t)=>{$('along').value=u;$('clock').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');$('along').setAttribute('aria-valuetext',$('clock').textContent+', near '+SPOTS[Math.round(u)].t)}});
+   S3.onplay=on=>{$('play').innerHTML=on?ICON.stop:ICON.play;$('play').setAttribute('aria-label',on?'Stop':'Sail the route')};S3.onplay(false);
+   stage.append($('view3'),$('sail'),$('zoom'));$('view3').replaceChildren(seg([['deck','From the deck'],['above','From above']],'deck',k=>S3.mode(k)));
+   $('play').onclick=()=>S3.play();$('along').oninput=e=>S3.slide(+e.target.value);
+  }catch(e){lib=null;if(me===turn){$('load').hidden=false;$('load').textContent='The 3D coast did not load. Choose another view, then try again.'}return}}
+ if(me!==turn||!in3d)return;$('load').hidden=true;S3.level(level);S3.open(i)}
+function pick(i,first){i=(i+SPOTS.length)%SPOTS.length;card(i);
+ if(in3d){S3?.goto(i);return}
+ const q=SPOTS[i];if(first||view!==q.v){show(q.v,stop.pinsBy[q.v]);$('tools').querySelectorAll('.seg button').forEach((x,n)=>x.setAttribute('aria-pressed',n===(q.v==='santorini'?1:0)))}
+ else for(const p of pins)if(p.i!=null)p.el.setAttribute('aria-current',p.i===i&&!p.n)}
+function card(i){spotOn=i;const q=SPOTS[i],box=$('text');
+ box.innerHTML=`<div class="step"><button aria-label="Previous place">←</button><div><strong>${q.t}</strong><small>${q.time}, place ${i+1} of ${SPOTS.length}</small></div><button aria-label="Next place">→</button></div><div id="show"></div><div class="thumbs"></div><p>${q.say}</p>${q.then?`<p><a href="#${q.then[0]}">${q.then[1]}</a></p>`:''}${in3d?NOTE3:''}${stop.html}`;
+ const[a,b]=box.querySelectorAll('.step button');a.onclick=()=>pick(i-1);b.onclick=()=>pick(i+1);
+ const th=box.querySelector('.thumbs'),put=f=>{const e=document.createElement(vid(f)?'video':'img');
+  if(vid(f)){e.poster=`media/${f}.jpg`;e.muted=e.loop=e.playsInline=e.controls=true;e.preload='none';e.src=`media/${f}.mp4`;e.setAttribute('aria-label','Video: '+q.t);if(!calm.matches)e.play().catch(()=>{})}
+  else{e.src=`media/${f}.jpg`;e.alt='Photo: '+q.t;if(f==='p6163'||f==='p6164')e.className='wide'}
+  $('show').replaceChildren(e);$('show').scrollLeft=0;th.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f))};
+ if(q.f.length>1)q.f.forEach((f,n)=>{const t=document.createElement('button');t.dataset.f=f;t.className=vid(f)?'v':'';t.setAttribute('aria-label',(vid(f)?'Video ':'Photo ')+(n+1));const g=new Image;g.src=`media/${f}.jpg`;g.alt='';t.append(g);t.onclick=()=>put(f);th.append(t)});else th.remove();
+ put(q.f[0]);$('panel').scrollTop=0;}
+const sea3=on=>{$('sea3')?.remove();level=0;if(!on)return;const d=document.createElement('div');d.id='sea3';d.style.marginTop='12px';$('tools').append(d);slider({k:'sea',max:125,v:0,step:.5,label:'Sea level',year:seaYear,out:seaOut},d,()=>S3?.level(level))};
+function go(id,push){leave3d();const to3d=id==='crossing-3d';if(to3d)id='crossing';const n=/^crossing-(\d+)$/.exec(id);at0=n?Math.min(SPOTS.length,Math.max(1,+n[1]))-1:0;if(n)id='crossing';stop=STOPS.find(s=>s.id===id)||STOPS[0];level=0;split=.5;
+ $('when').textContent=stop.when;$('title').textContent=stop.title;const tl=$('tools');tl.replaceChildren();
+ document.querySelectorAll('#rail button').forEach(b=>{const on=b.dataset.id===stop.id;b.setAttribute('aria-current',on);if(on)$('rail').scrollTo({left:b.offsetLeft-($('rail').clientWidth-b.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ const body=v=>$('text').innerHTML=(stop.textBy?.[v]||'')+stop.html+(stop.after||'');body(stop.view);$('panel').scrollTop=0;
+ if(stop.tool)slider(stop.tool,tl,paint);
+ if(stop.tabs)tl.append(seg(stop.tabs,stop.view,v=>{if(stop.spots){sea3();if(v==='3d'){enter3d(spotOn);sea3(1);return card(spotOn)}leave3d();return pick(v==='santorini'?Math.max(7,spotOn):spotOn<7?spotOn:0,1)}body(v);show(v,stop.pinsBy[v])}));
+ if(stop.compare)tl.append(seg([['old','1665 map'],['now','Same islands today']],'old',k=>k==='old'?show(stop.view,stop.pins):show('route',stop.compare)));
+ if(stop.spots){if(to3d)$('tools').querySelector('.seg button:nth-child(3)').click();else pick(at0,1)}
+ if(!stop.spots)show(stop.view,stop.pinsBy?stop.pinsBy[stop.view]:stop.pins,stop.cam);
+ if(push&&location.hash.slice(1)!==stop.id)history.replaceState(null,'','#'+stop.id)}
+$('rail').innerHTML=STOPS.map(s=>`<button data-id="${s.id}"><b>${s.rail[0]}</b><small>${s.rail[1]}</small></button>`).join('');
+$('rail').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.id,1)};
+
+// ---------- moving around ----------
+const zoomAt=(f,cx,cy)=>{const[w,h]=size(),a=V[view].asp,k=unit()*cam.z,z=Math.min(view==='piraeus'?14:9,Math.max(1,cam.z*f)),n=unit()*z;cam.x+=(cx-w/2)*(1/k-1/n);cam.y+=(cy-h/2)*a*(1/k-1/n);cam.z=z;paint()};
+const pt=new Map;let sw=false;
+const at=e=>{const r=stage.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('#zoom,.spot,#view3,#sail,#s3'))return;if(e.target.id==='swipe')sw=true;try{stage.setPointerCapture(e.pointerId)}catch{}pt.set(e.pointerId,at(e))});
+stage.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const p=at(e),o=pt.get(e.pointerId);
+ if(sw){split=Math.min(.97,Math.max(.03,p[0]/size()[0]));pt.set(e.pointerId,p);return paint()}
+ if(pt.size===2){const q=[...pt].find(([i])=>i!==e.pointerId)[1],d=Math.hypot(p[0]-q[0],p[1]-q[1]),d0=Math.hypot(o[0]-q[0],o[1]-q[1]);if(d0>0)zoomAt(d/d0,(p[0]+q[0])/2,(p[1]+q[1])/2)}
+ const k=unit()*cam.z,n=pt.size;cam.x-=(p[0]-o[0])/k/n;cam.y-=(p[1]-o[1])*V[view].asp/k/n;pt.set(e.pointerId,p);paint()});
+for(const t of['pointerup','pointercancel'])stage.addEventListener(t,e=>{pt.delete(e.pointerId);sw=false});
+stage.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),...at(e))},{passive:false});
+$('zi').onclick=()=>in3d?S3?.zoom(1.4):zoomAt(1.5,size()[0]/2,size()[1]/2);$('zo').onclick=()=>in3d?S3?.zoom(1/1.4):zoomAt(1/1.5,size()[0]/2,size()[1]/2);
+stage.addEventListener('keydown',e=>{const s=.08/cam.z;if(e.target.id==='swipe'){if(e.key==='ArrowLeft')split=Math.max(.03,split-.03);else if(e.key==='ArrowRight')split=Math.min(.97,split+.03);else return}
+ else if(e.target!==stage||in3d)return;
+ else if(e.key==='ArrowLeft')cam.x-=s;else if(e.key==='ArrowRight')cam.x+=s;else if(e.key==='ArrowUp')cam.y-=s;else if(e.key==='ArrowDown')cam.y+=s;else if(e.key==='+'||e.key==='=')return $('zi').click();else if(e.key==='-')return $('zo').click();else return;e.preventDefault();paint()});
+const ro=new ResizeObserver(paint);ro.observe(stage);
+document.fonts?.ready.then(()=>{pins.forEach(p=>p.w=p.el.firstChild.offsetWidth);paint()});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1));
+}
+</script></body></html>
