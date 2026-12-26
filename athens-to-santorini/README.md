@@ -4,6 +4,7 @@ An interactive map of the sea route from Athens to Santorini, from the last Ice 
 
 - Lower the sea to its Ice Age level and bring it back, with the year shown for each level.
 - See Piraeus as an island, and how the 1610 BC eruption shaped Santorini.
+- Run a 3D simulation of the 1610 BC eruption: ash cloud, collapse, waves and flooding.
 - Compare maps from 1525, 1665, 1848 and 1886 with today's satellite picture.
 - Follow the 2026 crossing with videos and photos, on the map or along a 3D coast.
 
@@ -20,6 +21,8 @@ Then open http://localhost:8000.
 ## How exact it is
 
 The map is approximate. Lowered seas are drawn on today's seabed, dates on the sea slider are estimates, and the 2026 route joins scattered GPS points, with long gaps in between. The notes in each period say more and link to the studies used. It is not for navigation.
+
+In the eruption simulation, the settling ash and the wave travel times are computed in the browser with simple models. The older island is one reconstruction, and the clouds and wave heights are for the eye only.
 
 ## Sources and licences
 
