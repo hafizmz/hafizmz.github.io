@@ -19,7 +19,7 @@ Then open http://localhost:8000.
 
 ## How exact it is
 
-The map is approximate. Lowered seas are drawn on today's seabed, dates on the sea slider are estimates, and part of the 2026 route between Serifos and Folegandros is estimated. The notes in each period say more and link to the studies used. It is not for navigation.
+The map is approximate. Lowered seas are drawn on today's seabed, dates on the sea slider are estimates, and the 2026 route joins scattered GPS points, with long gaps in between. The notes in each period say more and link to the studies used. It is not for navigation.
 
 ## Sources and licences
 
